@@ -4,7 +4,9 @@ public class ErrorMessageTester {
 
         //ErrorMessageTester.testFullConstructor();
 
-        ErrorMessageTester.testToString();
+        //ErrorMessageTester.testToString();
+
+        //ErrorMessageTester.testSetCode();
 
     }
 
@@ -65,16 +67,46 @@ public class ErrorMessageTester {
         System.out.println("TESTING toString():\n");
 
         ErrorMessage goodStringTest = new ErrorMessage(302, "Dog Redirected",
-                                                        "User was unexpectedly redirected to dog pictures instead of homework page.",
-                                                        "LOW", true, "PawProxy");
+                "User was unexpectedly redirected to dog pictures instead of homework page.",
+                "LOW", true, "PawProxy");
         System.out.println("Good test:\n" + goodStringTest);
-        
+
         //Invalid data tests
         /*ErrorMessage badStringTest1 = new ErrorMessage(9999, "Title", "No details provided", "HIGH", false, "");
         System.out.println("Bad test:\n" + badStringTest1);*/
 
         /*ErrorMessage badStringTest2 = new ErrorMessage(200, null, null, "LOW", false, "ClientApp");
         System.out.println("Bad test:\n" + badStringTest2);*/
+    }
+    
+    /**
+     * Tests the setCode() method
+     */
+    public static void testSetCode() {
+        System.out.println("\n==============================================");
+        System.out.println("TESTING toString():\n");
+
+        boolean scTest;
+        ErrorMessage test = new ErrorMessage();
+
+        scTest = test.setCode(707);
+        System.out.println("Trying to set 707...\n" + test + "Setter returned " + scTest);
+
+        scTest = test.setCode(1340);
+        System.out.println("\nTrying to set 1340...\n" + test + "Setter returned " + scTest);
+
+        //Invalid data tests
+        scTest = test.setCode(12);
+        System.out.println("\nTrying to set invalid value 12...\n" + test + "\nSetter returned " +
+                            scTest + "\nRandom number was generated instead because of invalid value");
+                            
+        scTest = test.setCode(0);
+        System.out.println("\nTrying to set invalid value 0...\n" + test + "\nSetter returned " +
+                            scTest + "\nRandom number was generated instead because of invalid value");
+
+        scTest = test.setCode(-404);
+        System.out.println("\nTrying to set invalid value -404...\n" + test + "\nSetter returned " +
+                            scTest + "\nRandom number was generated instead because of invalid value");
     }
 
 }

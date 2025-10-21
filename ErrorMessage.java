@@ -3,6 +3,7 @@
  * 
  * 
  * Class Invariant:
+ * - severity & origin have to be part of allowed values
  * 
  *
  * @author Janelle Yambao <janelleyambao@gmail.com>
@@ -51,12 +52,15 @@ public class ErrorMessage {
 	public static final boolean DEFAULT_RETRYABLE = false;
 	public static final String DEFAULT_ORIGIN = "NOWHERE";
 
+	public static final String[] VALID_SEVERITY = { "LOW", "MEDIUM", "HIGH" };
+	public static final String[] VALID_ORIGIN = { "NetworkError", "UserError", "FileError"};
+
 	/*** INSTANCE VARIABLES ***/
 	private int code;
 	private String title;
 	private String details;
 	private String severity;
-	private boolean retryable;
+	private boolean retryable; //used in tester class, not Main
 	private String origin;
 
 	/*** CONSTRUCTOR METHODS ***/
@@ -71,7 +75,6 @@ public class ErrorMessage {
 	 * Full constructor builds object with all data for instance variables provided.
 	 * If arguments are not valid, program shuts down with error message
 	 * 
-	 *
 	 */
 	public ErrorMessage(int code, String title, String details, String severity, boolean retryable, String origin) {
 		if (!this.setAll(code, title, details, severity, retryable, origin)) {
@@ -80,9 +83,8 @@ public class ErrorMessage {
 		}
 	}
 
-
 	/**
-	 * Copy constructor builds object with all data from Card object provided. No
+	 * Copy constructor builds object with all data from ErrorMessage object provided. No
 	 * changes made to original object, no shallow copying
 	 *
 	 * @param original Card object to be copied
@@ -94,7 +96,6 @@ public class ErrorMessage {
 			System.out.println("ERROR: copy constructor given NULL. Shutting down...");
 			System.exit(0);
 		}
-		
 	}
 
 	/*** MUTATOR METHODS (SETTERS) ***/
@@ -102,13 +103,18 @@ public class ErrorMessage {
 	/**
 	 * Sets the numeric code identifying the error (e.g. 404, 500, 707).
 	 * 
-	 * @param code
+	 * @param code numeric value of the identified code (100-9999)
 	 * @return
 	 */
-	/*public boolean setCode(int code) {
-		//FIXME
-		return true;
-	}*/
+	public boolean setCode(int code) {
+		if (ErrorMessage.isValidCode(code)) {
+			this.code = code;
+			return true;
+		} else {
+			this.code = ErrorMessage.generateRandomCode();
+			return false;
+		}
+	}
 
 
 	/**
@@ -178,7 +184,7 @@ public class ErrorMessage {
 	 * This means we must refactor later in final version!
 	 * 
 	 * 
-	 * @param code numeric code identifying the error (e.g 404, 500)
+	 * @param code numeric value of the identified code (100-9999)
 	 * @param title short label describing the error type
 	 * @param details detailed, human-readable description of what went wrong
 	 * @param severity 
@@ -231,8 +237,35 @@ public class ErrorMessage {
 								this.code, this.title, this.details, this.severity, this.retryable, this.origin);
 	}
 	
+	/*** VALIDITY METHODS ***/
+
+	/**
+	 * Validates that the given code is within the acceptable range for an typical error code
+	 * 
+	 * @param code numeric value of the identified code (100-9999)
+	 * @return true if the code is 3-4 digits long, false otherwise
+	 */
+	public static boolean isValidCode(int code) {
+		return code >= 100 && code <= 9999;
+	}
 
 	/*** EXTRA METHODS ***/
+
+	/**
+	 * Generates a random integer code with either 3 or 4 digits.
+	 * Uses `Math.Random()` to produce a random value
+	 * 
+	 * @return an integer between 100-9999, representing a random 3- or 4-digit error code
+	 */
+	public static int generateRandomCode() {
+		if (Math.random() < 0.5) {
+			//exactly 3 digits 100-999
+			return (int)(Math.random() * 900) + 100;
+		} else {
+			//exactly 4 digits 1000-9999
+			return (int)(Math.random() * 9000) + 1000;
+		}
+	}
 
 
 }
