@@ -8,6 +8,7 @@ public class ErrorMessageTester {
 
         //ErrorMessageTester.testSetCode();
 
+
     }
 
     /*** TESTER HELPER METHODS ***/
@@ -84,7 +85,7 @@ public class ErrorMessageTester {
      */
     public static void testSetCode() {
         System.out.println("\n==============================================");
-        System.out.println("TESTING toString():\n");
+        System.out.println("TESTING setCode():\n");
 
         boolean scTest;
         ErrorMessage test = new ErrorMessage();
@@ -98,15 +99,15 @@ public class ErrorMessageTester {
         //Invalid data tests
         scTest = test.setCode(12);
         System.out.println("\nTrying to set invalid value 12...\n" + test + "\nSetter returned " +
-                            scTest + "\nRandom number was generated instead because of invalid value");
-                            
+                scTest + "\nRandom number was generated instead because of invalid value");
+
         scTest = test.setCode(0);
         System.out.println("\nTrying to set invalid value 0...\n" + test + "\nSetter returned " +
-                            scTest + "\nRandom number was generated instead because of invalid value");
+                scTest + "\nRandom number was generated instead because of invalid value");
 
         scTest = test.setCode(-404);
         System.out.println("\nTrying to set invalid value -404...\n" + test + "\nSetter returned " +
-                            scTest + "\nRandom number was generated instead because of invalid value");
+                scTest + "\nRandom number was generated instead because of invalid value");
     }
-
+    
 }

@@ -1,5 +1,5 @@
 /**
- * ErrorMessage.java - Represents a mock error message formatted in the within a quiz question
+ * ErrorMessage.java - Represents a mock error message that will be later formatted into a question
  * 
  * 
  * Class Invariant:
@@ -91,7 +91,8 @@ public class ErrorMessage {
 	 */
 	public ErrorMessage(ErrorMessage original) {
 		if(original != null) {
-			this.setAll(original.code, original.title, original.details, original.severity, original.retryable, original.origin);
+			this.setAll(original.code, original.title, original.details, original.severity,
+						original.retryable, original.origin);
 		} else {
 			System.out.println("ERROR: copy constructor given NULL. Shutting down...");
 			System.exit(0);
@@ -111,7 +112,7 @@ public class ErrorMessage {
 			this.code = code;
 			return true;
 		} else {
-			this.code = ErrorMessage.generateRandomCode();
+			this.code = ErrorMessage.generateRandomCode(); //fallback
 			return false;
 		}
 	}
@@ -123,10 +124,14 @@ public class ErrorMessage {
 	 * @param title
 	 * @return
 	 */
-	/*public boolean setTitle(String title) {
-		//FIXME
-		return true;
-	}*/
+	public boolean setTitle(String title) {
+		if (title != null && title.length() > 0) {
+			this.title = title;
+			return true;
+		} else {
+			return false;
+		}
+	}
 
 
 	/**
@@ -135,10 +140,14 @@ public class ErrorMessage {
 	 * @param details
 	 * @return
 	 */
-	/*public boolean setDetails(String details) {
-		//FIXME
-		return true;
-	}*/
+	public boolean setDetails(String details) {
+		if (details != null && details.length() > 0) {
+			this.details = details;
+			return true;
+		} else {
+			return false;
+		}
+	}
 
 
 	/**
@@ -148,21 +157,29 @@ public class ErrorMessage {
 	 * @param severity
 	 * @return
 	 */
-	/*public boolean setSeverity(String severity) {
-		//FIXME
-		return true;
-	}*/
+	public boolean setSeverity(String severity) {
+		if (ErrorMessage.isInArray(VALID_SEVERITY, severity)) {
+			this.severity = severity;
+			return true;
+		} else {
+			return false;
+		}
+	}
 
 	/**
 	 * Sets whether the operation can be retried
+	 * (IRL Fact: If severity if HIGH, retryability is typically not allowed as the error is already critical)
 	 * 
-	 * @param retryable
-	 * @return
+	 * @param retryable true to allow retry, false otherwise
+	 * @return true is assignment succeeds (and meetts any severity logic), false if it fails validation
 	 */
-	/*public boolean setRetryable(boolean retryable) {
-		//FIXME
+	public boolean setRetryable(boolean retryable) {
+		if ("HIGH".equals(this.severity) && retryable) {
+			return false;
+		}
+		this.retryable = retryable;
 		return true;
-	}*/
+	}
 
 	/**
 	 * Sets the source or component that raised the error
@@ -171,10 +188,14 @@ public class ErrorMessage {
 	 * @param origin
 	 * @return
 	 */
-	/*public boolean setOrigin(String origin) {
-		//FIXME
-		return true;
-	}*/
+	public boolean setOrigin(String origin) {
+		if (ErrorMessage.isInArray(VALID_ORIGIN, origin)) {
+			this.origin = origin;
+			return true;
+		} else {
+			return false;
+		}
+	}
 
 	
 	/**
@@ -193,14 +214,8 @@ public class ErrorMessage {
 	 * @return
 	 */
 	public boolean setAll(int code, String title, String details, String severity, boolean retryable, String origin) {
-		
-		this.code = code;
-		this.title = title;
-		this.details = details;
-		this.severity = severity;
-		this.retryable = retryable;
-		this.origin = origin;
-		return true;
+		return this.setCode(code) && this.setTitle(title) && this.setDetails(details) && this.setSeverity(severity)
+									&& this.setRetryable(retryable) && this.setOrigin(origin);
 	}
 
 	/*** ACCESSOR METHODS (GETTERS) ***/
@@ -250,6 +265,29 @@ public class ErrorMessage {
 	}
 
 	/*** EXTRA METHODS ***/
+	/**
+	 * Helper method used internally by setter methods to verify that 
+	 * a given candidate value is one of the allowed/valid options defined in a constant array.
+	 * 
+	 * @param allowedValues array of permitted values (e.g. VALID_SEVERITY or VALID ORIGIN)
+	 * @param candidate the value being validated before assignment
+	 * @return true if candidate matches exactly one of the allowed/valid values, false otherwise
+	 */
+	private static boolean isInArray(String[] allowedValues, String candidate) { 
+        if (allowedValues == null || candidate == null) { 
+            return false; 
+        }
+
+        //from this point, compiler knows our array exists; proceed below
+        int location = 0;
+        boolean isPresent = false; //false bc we haven't found it yet
+
+        while (!isPresent && location < allowedValues.length) { 
+            isPresent = allowedValues[location].equals(candidate);
+            location++;
+        }
+        return isPresent;
+    }
 
 	/**
 	 * Generates a random integer code with either 3 or 4 digits.
@@ -260,12 +298,14 @@ public class ErrorMessage {
 	public static int generateRandomCode() {
 		if (Math.random() < 0.5) {
 			//exactly 3 digits 100-999
-			return (int)(Math.random() * 900) + 100;
+			return (int) (Math.random() * 900) + 100;
 		} else {
 			//exactly 4 digits 1000-9999
-			return (int)(Math.random() * 9000) + 1000;
+			return (int) (Math.random() * 9000) + 1000;
 		}
 	}
+	
+	
 
 
 }
