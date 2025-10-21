@@ -61,8 +61,6 @@ public class ErrorMessage {
 	private String origin;
 
 	/*** CONSTRUCTOR METHODS ***/
-	//To answer Terminal question, we get [0 ] because we have no constructors
-
 	/**
 	 * Default constructor, builds default ErrorMessage object
 	 */
@@ -102,8 +100,62 @@ public class ErrorMessage {
 
 	/*** MUTATOR METHODS (SETTERS) ***/
 
+	/**
+	 * TEMPORARY setALL() version
+	 * Bypasses validation and directly assigns all instance variables.
+	 * Returns true so constructors don't exit early.
+	 * This means we must refactor later in final version!
+	 * 
+	 * 
+	 * @param code
+	 * @param title
+	 * @param details
+	 * @param severity
+	 * @param retryable
+	 * @param origin
+	 * @return
+	 */
+	public boolean setAll(int code, String title, String details, String severity, boolean retryable, String origin) {
+		if (code <= 0 || code > 9999) return false;
+		if (title == null || title.isEmpty()) return false;
+		if (details == null || details.isEmpty()) return false;
+		if (severity == null || severity.isEmpty()) return false; // later: restrict to LOW/MEDIUM/HIGH
+		if (origin == null || origin.isEmpty()) return false;
+		
+		this.code = code;
+		this.title = title;
+		this.details = details;
+		this.severity = severity;
+		this.retryable = retryable;
+		this.origin = origin;
+		return true;
+	}
 
 	/*** ACCESSOR METHODS (GETTERS) ***/
+
+	public int getCode() {
+		return this.code;
+	}
+
+	public String getTitle() {
+		return this.title;
+	}
+
+	public String getDetails() {
+		return this.details;
+	}
+
+	public String getSeverity() {
+		return this.severity;
+	}
+
+	public boolean getRetryable() {
+		return this.retryable;
+	}
+
+	public String getOrigin() {
+		return this.origin;
+	}
 	
 
 	/*** OTHER REQUIRED METHODS ***/
