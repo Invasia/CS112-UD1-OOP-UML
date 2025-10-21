@@ -18,7 +18,6 @@
  * - title : String
  * - details : String
  * - severity : String
- * - retryable : boolean
  * - origin : String
  * -------------------------------------------------------
  * + ErrorMessage()
@@ -99,7 +98,79 @@ public class ErrorMessage {
 	}
 
 	/*** MUTATOR METHODS (SETTERS) ***/
+	
+	/**
+	 * Sets the numeric code identifying the error (e.g. 404, 500, 707).
+	 * 
+	 * @param code
+	 * @return
+	 */
+	/*public boolean setCode(int code) {
+		//FIXME
+		return true;
+	}*/
 
+
+	/**
+	 * Sets the label or title describing the error type (e.g. "Bad Request").
+	 * 
+	 * @param title
+	 * @return
+	 */
+	/*public boolean setTitle(String title) {
+		//FIXME
+		return true;
+	}*/
+
+
+	/**
+	 * Sets a detailed, human-readable explaination of what went wrong
+	 * 
+	 * @param details
+	 * @return
+	 */
+	/*public boolean setDetails(String details) {
+		//FIXME
+		return true;
+	}*/
+
+
+	/**
+	 * Sets the level of severity/seriousness of the error
+	 * Valid cases being three types only: LOW, MEDIUM, or HIGH
+	 * 
+	 * @param severity
+	 * @return
+	 */
+	/*public boolean setSeverity(String severity) {
+		//FIXME
+		return true;
+	}*/
+
+	/**
+	 * Sets whether the operation can be retried
+	 * 
+	 * @param retryable
+	 * @return
+	 */
+	/*public boolean setRetryable(boolean retryable) {
+		//FIXME
+		return true;
+	}*/
+
+	/**
+	 * Sets the source or component that raised the error
+	 * Valid cases being three types only: NETWORK, FILE, or ERROR
+	 * 
+	 * @param origin
+	 * @return
+	 */
+	/*public boolean setOrigin(String origin) {
+		//FIXME
+		return true;
+	}*/
+
+	
 	/**
 	 * TEMPORARY setALL() version
 	 * Bypasses validation and directly assigns all instance variables.
@@ -107,20 +178,15 @@ public class ErrorMessage {
 	 * This means we must refactor later in final version!
 	 * 
 	 * 
-	 * @param code
-	 * @param title
-	 * @param details
-	 * @param severity
+	 * @param code numeric code identifying the error (e.g 404, 500)
+	 * @param title short label describing the error type
+	 * @param details detailed, human-readable description of what went wrong
+	 * @param severity 
 	 * @param retryable
 	 * @param origin
 	 * @return
 	 */
 	public boolean setAll(int code, String title, String details, String severity, boolean retryable, String origin) {
-		if (code <= 0 || code > 9999) return false;
-		if (title == null || title.isEmpty()) return false;
-		if (details == null || details.isEmpty()) return false;
-		if (severity == null || severity.isEmpty()) return false; // later: restrict to LOW/MEDIUM/HIGH
-		if (origin == null || origin.isEmpty()) return false;
 		
 		this.code = code;
 		this.title = title;
@@ -159,6 +225,11 @@ public class ErrorMessage {
 	
 
 	/*** OTHER REQUIRED METHODS ***/
+
+	public String toString() {
+		return String.format("ErrorMessage:%n Code: %d%n Title: %s%n Details: %s%n Severity: %s%n Retryable: %b%n Origin: %s%n",
+								this.code, this.title, this.details, this.severity, this.retryable, this.origin);
+	}
 	
 
 	/*** EXTRA METHODS ***/

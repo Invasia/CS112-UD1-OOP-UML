@@ -2,7 +2,9 @@ public class ErrorMessageTester {
     public static void main(String[] args) {
         //ErrorMessageTester.testDefaultConstructor();
 
-        ErrorMessageTester.testFullConstructor();
+        //ErrorMessageTester.testFullConstructor();
+
+        ErrorMessageTester.testToString();
 
     }
 
@@ -20,41 +22,59 @@ public class ErrorMessageTester {
         ErrorMessage defaultTest = new ErrorMessage();
 
         System.out.println("Default constructor should build object with all DEFAULT_* values:");
-        System.out.println("Built: " + defaultTest);
+        System.out.println(defaultTest);
 
-        //Without toString()
-        System.out.println("Code: " + defaultTest.getCode());
-        System.out.println("Title: " + defaultTest.getTitle());
-        System.out.println("Details: " + defaultTest.getDetails());
-        System.out.println("Severity: " + defaultTest.getSeverity());
-        System.out.println("Retryable: " + defaultTest.getRetryable());
-        System.out.println("Origin: " + defaultTest.getOrigin());
+        /**** Testing before toString() implemented ****/
+        //System.out.println("Code: " + defaultTest.getCode());
+        //System.out.println("Title: " + defaultTest.getTitle());
+        //System.out.println("Details: " + defaultTest.getDetails());
+        //System.out.println("Severity: " + defaultTest.getSeverity());
+        //System.out.println("Retryable: " + defaultTest.getRetryable());
+        //System.out.println("Origin: " + defaultTest.getOrigin());
     }
 
     /**
-     * Tests the default constructor
-     * Expects all DEFAULT constants
+     * Tests the full constructor
+     * Showing one valid case and two other (commented) invalid casses
      */
     public static void testFullConstructor() {
         System.out.println("\n==============================================");
         System.out.println("TESTING Full Constructor:\n");
 
-        //ErrorMessage fullTest = new ErrorMessage(400, "Bad Request", "Missing required field: email",
-                                                //"MEDIUM", true, "APIGateway");
+        ErrorMessage fullTest = new ErrorMessage(400, "Bad Request", "Missing required field: email",
+                "MEDIUM", true, "APIGateway");
 
-        //Without toString()
-        //System.out.println("Full constructor should build 400/MEDIUM APIGateway error:");
-        //System.out.println("Built: " + fullTest);
-        //System.out.println("code: " + fullTest.getCode() + ", title: " + fullTest.getTitle() + 
-                           //", details: " + fullTest.getDetails() + ", severity: " + fullTest.getSeverity() + 
-                           //", retryable: " + fullTest.getRetryable() + ", origin: " + fullTest.getOrigin());
+        System.out.println("Full constructor should build 400/MEDIUM APIGateway error:");
+        System.out.println(fullTest);
+
+        /**** Testing before toString() implemented ****/
+        /*System.out.println("code: " + fullTest.getCode() + ", title: " + fullTest.getTitle() +
+                            ", details: " + fullTest.getDetails() + ", severity: " + fullTest.getSeverity() + 
+                            ", retryable: " + fullTest.getRetryable() + ", origin: " + fullTest.getOrigin());*/
 
         //Invalid data tests
-        ErrorMessage badFullTest1 = new ErrorMessage(-1, null, "", "INVALID", true, null);
+        //ErrorMessage badFullTest1 = new ErrorMessage(-1, null, "", "INVALID", true, null);
         //ErrorMessage badFullTest2 = new ErrorMessage(9999, "Title", null, null, false, "");
-
-
     }
     
+    /**
+     * Tests the toString() method
+     */
+    public static void testToString() {
+        System.out.println("\n==============================================");
+        System.out.println("TESTING toString():\n");
+
+        ErrorMessage goodStringTest = new ErrorMessage(302, "Dog Redirected",
+                                                        "User was unexpectedly redirected to dog pictures instead of homework page.",
+                                                        "LOW", true, "PawProxy");
+        System.out.println("Good test:\n" + goodStringTest);
+        
+        //Invalid data tests
+        /*ErrorMessage badStringTest1 = new ErrorMessage(9999, "Title", "No details provided", "HIGH", false, "");
+        System.out.println("Bad test:\n" + badStringTest1);*/
+
+        /*ErrorMessage badStringTest2 = new ErrorMessage(200, null, null, "LOW", false, "ClientApp");
+        System.out.println("Bad test:\n" + badStringTest2);*/
+    }
 
 }
