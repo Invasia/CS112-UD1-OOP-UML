@@ -19,6 +19,7 @@
  * - title : String
  * - details : String
  * - severity : String
+ * - retryable : boolean
  * - origin : String
  * -------------------------------------------------------
  * + ErrorMessage()
@@ -48,9 +49,9 @@ public class ErrorMessage {
 	public static final int DEFAULT_CODE = 404;
 	public static final String DEFAULT_TITLE = "Mystery Error";
 	public static final String DEFAULT_DETAILS = "Something went wrong.. probably the cat's fault";
-	public static final String DEFAULT_SEVERITY = "¯\\_(ツ)_/¯";
+	public static final String DEFAULT_SEVERITY = "LOW";
 	public static final boolean DEFAULT_RETRYABLE = false;
-	public static final String DEFAULT_ORIGIN = "NOWHERE";
+	public static final String DEFAULT_ORIGIN = "NetworkError";
 
 	public static final String[] VALID_SEVERITY = { "LOW", "MEDIUM", "HIGH" };
 	public static final String[] VALID_ORIGIN = { "NetworkError", "UserError", "FileError"};
@@ -197,13 +198,8 @@ public class ErrorMessage {
 		}
 	}
 
-	
 	/**
-	 * TEMPORARY setALL() version
-	 * Bypasses validation and directly assigns all instance variables.
-	 * Returns true so constructors don't exit early.
-	 * This means we must refactor later in final version!
-	 * 
+	 * Sets all instance variables
 	 * 
 	 * @param code numeric value of the identified code (100-9999)
 	 * @param title short label describing the error type
@@ -247,10 +243,19 @@ public class ErrorMessage {
 
 	/*** OTHER REQUIRED METHODS ***/
 
+	@Override
 	public String toString() {
-		return String.format("ErrorMessage:%n Code: %d%n Title: %s%n Details: %s%n Severity: %s%n Retryable: %b%n Origin: %s%n",
-								this.code, this.title, this.details, this.severity, this.retryable, this.origin);
+		return String.format(
+				"ErrorMessage:%n Code: %d%n Title: %s%n Details: %s%n Severity: %s%n Retryable: %b%n Origin: %s%n",
+				this.code, this.title, this.details, this.severity, this.retryable, this.origin);
 	}
+	
+	@Override
+	public boolean equals(Object other) {
+		//TODO
+		return true;
+	}
+
 	
 	/*** VALIDITY METHODS ***/
 
