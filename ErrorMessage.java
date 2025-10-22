@@ -1,13 +1,21 @@
 /**
- * ErrorMessage.java - Represents a mock error message that will be later formatted into a question
+ * ErrorMessage.java - Represents a mock error message that will be later 
+ * formatted into a question for the Error Message Quiz program
+ * 
+ * This class stores information about an error code by including its numeric code, title, short-detailed description,
+ * severity level, whether the operation can be retried, and where the error originated from. It
  * 
  * 
  * Class Invariant:
- * - severity & origin have to be part of allowed values
+ * - code must be between 100 and 9999 (3-4 digits)
+ * - title and details must not be null or empty
+ * - severity must be one of the following exact values: "LOW", "MEDIUM", "HIGH"
+ * - origin must be one of the following exact values: "NetworkError", "FileError", "UserError"
+ * - if severity is "HIGH", retryable cannot be set to true
  * 
  *
  * @author Janelle Yambao <janelleyambao@gmail.com>
- * @version 1
+ * @version 1.0
  */
 
 /*
@@ -76,6 +84,12 @@ public class ErrorMessage {
 	 * Full constructor builds object with all data for instance variables provided.
 	 * If arguments are not valid, program shuts down with error message
 	 * 
+	 * @param code      	3-4 digit integer error code (100-9999)
+	 * @param title     	short label describing the error
+	 * @param details   	detailed description of what went wrong
+	 * @param severity  	the level of seriousness of an error
+	 * @param retryable 	whether the operation can be retried
+	 * @param origin 		the source of the error
 	 */
 	public ErrorMessage(int code, String title, String details, String severity, boolean retryable, String origin) {
 		if (!this.setAll(code, title, details, severity, retryable, origin)) {
@@ -88,7 +102,7 @@ public class ErrorMessage {
 	 * Copy constructor builds object with all data from ErrorMessage object provided. No
 	 * changes made to original object, no shallow copying
 	 *
-	 * @param original Card object to be copied
+	 * @param original ErrorMessage object to be copied
 	 */
 	public ErrorMessage(ErrorMessage original) {
 		if(original != null) {
@@ -104,9 +118,10 @@ public class ErrorMessage {
 	
 	/**
 	 * Sets the numeric code identifying the error (e.g. 404, 500, 707).
+	 * If given code is invalid, a random 3-4 digit code will be generated instead.
 	 * 
-	 * @param code numeric value of the identified code (100-9999)
-	 * @return
+	 * @param code 3-4 digit integer error code (100-9999)
+	 * @return true if the code is valid, false if a random one was generated
 	 */
 	public boolean setCode(int code) {
 		if (ErrorMessage.isValidCode(code)) {
@@ -122,8 +137,8 @@ public class ErrorMessage {
 	/**
 	 * Sets the label or title describing the error type (e.g. "Bad Request").
 	 * 
-	 * @param title
-	 * @return
+	 * @param title short label describing the error
+	 * @return true if the title is valid, false otherwise
 	 */
 	public boolean setTitle(String title) {
 		if (title != null && title.length() > 0) {
@@ -138,8 +153,8 @@ public class ErrorMessage {
 	/**
 	 * Sets a detailed, human-readable explaination of what went wrong
 	 * 
-	 * @param details
-	 * @return
+	 * @param details detailed description of what went wrong
+	 * @return true if the details is valid, false otherwise
 	 */
 	public boolean setDetails(String details) {
 		if (details != null && details.length() > 0) {
@@ -153,10 +168,10 @@ public class ErrorMessage {
 
 	/**
 	 * Sets the level of severity/seriousness of the error
-	 * Valid cases being three types only: LOW, MEDIUM, or HIGH
+	 * Must match one of the valid values: LOW, MEDIUM, or HIGH
 	 * 
-	 * @param severity
-	 * @return
+	 * @param severity the level of seriousness of an error
+	 * @return true if the severity is valid, false otherwise
 	 */
 	public boolean setSeverity(String severity) {
 		if (ErrorMessage.isInArray(VALID_SEVERITY, severity)) {
@@ -169,10 +184,10 @@ public class ErrorMessage {
 
 	/**
 	 * Sets whether the operation can be retried
-	 * (IRL Fact: If severity if HIGH, retryability is typically not allowed as the error is already critical)
+	 * Note: IRL, if severity if HIGH, retryability is typically not allowed as the error is already critical
 	 * 
-	 * @param retryable true to allow retry, false otherwise
-	 * @return true is assignment succeeds (and meetts any severity logic), false if it fails validation
+	 * @param retryable whether the operation can be retried
+	 * @return true if successfuly set, false if restricted by severity
 	 */
 	public boolean setRetryable(boolean retryable) {
 		if ("HIGH".equals(this.severity) && retryable) {
@@ -183,11 +198,11 @@ public class ErrorMessage {
 	}
 
 	/**
-	 * Sets the source or component that raised the error
-	 * Valid cases being three types only: NETWORK, FILE, or ERROR
+	 * Sets where the error originated
+	 * Must match one of the valid values: NetworkError, FileError, or UserError
 	 * 
-	 * @param origin
-	 * @return
+	 * @param origin the source of the error
+	 * @return true if the origin is valid, false otherwise
 	 */
 	public boolean setOrigin(String origin) {
 		if (ErrorMessage.isInArray(VALID_ORIGIN, origin)) {
@@ -201,13 +216,13 @@ public class ErrorMessage {
 	/**
 	 * Sets all instance variables
 	 * 
-	 * @param code numeric value of the identified code (100-9999)
-	 * @param title short label describing the error type
-	 * @param details detailed, human-readable description of what went wrong
-	 * @param severity 
-	 * @param retryable
-	 * @param origin
-	 * @return
+	 * @param code      	3-4 digit integer error code (100-9999)
+	 * @param title     	short label describing the error
+	 * @param details   	detailed description of what went wrong
+	 * @param severity  	the level of seriousness of an error
+	 * @param retryable 	whether the operation can be retried
+	 * @param origin 		the source of the error
+	 * @return true if all values were valid and set successfully, false otherwise
 	 */
 	public boolean setAll(int code, String title, String details, String severity, boolean retryable, String origin) {
 		return this.setCode(code) && this.setTitle(title) && this.setDetails(details) && this.setSeverity(severity)
@@ -216,26 +231,58 @@ public class ErrorMessage {
 
 	/*** ACCESSOR METHODS (GETTERS) ***/
 
+	/**
+	 * Gets the numeric code identifying the error (e.g. 404, 500, 707).
+	 * 
+	 * @return 3-4 digit integer error code (100-9999)
+	 */
 	public int getCode() {
 		return this.code;
 	}
 
+	/**
+	 * Gets the label or title describing the error type (e.g. "Bad Request").
+	 * 
+	 * @return short label describing the error
+	 */
 	public String getTitle() {
 		return this.title;
 	}
 
+	/**
+	 * Gets a detailed, human-readable explaination of what went wrong
+	 * 
+	 * @return detailed description of what went wrong
+	 */
 	public String getDetails() {
 		return this.details;
 	}
 
+	/**
+	 * Sets the level of severity/seriousness of the error
+	 * Must match one of the valid values: LOW, MEDIUM, or HIGH
+	 * 
+	 * @return the level of seriousness of an error
+	 */
 	public String getSeverity() {
 		return this.severity;
 	}
 
+	/**
+	 * Sets whether the operation can be retried
+	 * 
+	 * @return whether the operation can be retried
+	 */
 	public boolean getRetryable() {
 		return this.retryable;
 	}
 
+	/**
+	 * Sets where the error originated
+	 * Must match one of the valid values: NetworkError, FileError, or UserError
+	 * 
+	 * @return the source of the error
+	 */
 	public String getOrigin() {
 		return this.origin;
 	}
@@ -243,6 +290,9 @@ public class ErrorMessage {
 
 	/*** OTHER REQUIRED METHODS ***/
 
+	/**
+	 * Returns a formatted String that lists all information about this error message.
+	 */
 	@Override
 	public String toString() {
 		return String.format(
@@ -250,10 +300,26 @@ public class ErrorMessage {
 				this.code, this.title, this.details, this.severity, this.retryable, this.origin);
 	}
 	
+	/**
+	 * Compares this ErrorMessage to another to check if all data matches
+	 * 
+	 * @param other the obejct to compare with
+	 * @return true if both have the same values, false otherwise
+	 */
 	@Override
 	public boolean equals(Object other) {
-		//TODO
-		return true;
+		if (other == null || this.getClass() != other.getClass()) {
+			return false;
+		} else {
+			ErrorMessage otherErrorMessage = (ErrorMessage) other;
+
+			return this.code == otherErrorMessage.code
+					&& this.title.equals(otherErrorMessage.title)
+					&& this.details.equals(otherErrorMessage.details)
+					&& this.severity.equals(otherErrorMessage.severity)
+					&& this.retryable == otherErrorMessage.retryable
+					&& this.origin.equals(otherErrorMessage.origin);
+		}
 	}
 
 	
@@ -262,7 +328,7 @@ public class ErrorMessage {
 	/**
 	 * Validates that the given code is within the acceptable range for an typical error code
 	 * 
-	 * @param code numeric value of the identified code (100-9999)
+	 * @param code 3-4 digit integer error code (100-9999)
 	 * @return true if the code is 3-4 digits long, false otherwise
 	 */
 	public static boolean isValidCode(int code) {
@@ -274,8 +340,8 @@ public class ErrorMessage {
 	 * Helper method used internally by setter methods to verify that 
 	 * a given candidate value is one of the allowed/valid options defined in a constant array.
 	 * 
-	 * @param allowedValues array of permitted values (e.g. VALID_SEVERITY or VALID ORIGIN)
-	 * @param candidate the value being validated before assignment
+	 * @param allowedValues		array of permitted values (e.g. VALID_SEVERITY or VALID ORIGIN)
+	 * @param candidate 		the value being validated before assignment
 	 * @return true if candidate matches exactly one of the allowed/valid values, false otherwise
 	 */
 	private static boolean isInArray(String[] allowedValues, String candidate) { 

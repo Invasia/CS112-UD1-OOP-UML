@@ -18,6 +18,8 @@ public class ErrorMessageTester {
 
         //ErrorMessageTester.testSetOrigin();
 
+        ErrorMessageTester.testEquals();
+
     }
 
     /*** TESTER HELPER METHODS ***/
@@ -241,12 +243,13 @@ public class ErrorMessageTester {
 
         soTest = test.setOrigin("FileError");
         System.out.println("\n\nTrying to set valid origin (FileError)...\n" + test + "\nSetter returned " + soTest);
-        
+
         soTest = test.setOrigin("NetworkError");
         System.out.println("\n\nTrying to set valid origin (NetworkError)...\n" + test + "\nSetter returned " + soTest);
 
         soTest = test.setOrigin("networkerror");
-        System.out.println("\n\nTrying to set invalid origin (networkerror)...\n" + test + "\nSetter returned " + soTest);
+        System.out
+                .println("\n\nTrying to set invalid origin (networkerror)...\n" + test + "\nSetter returned " + soTest);
 
         soTest = test.setOrigin("APIGateway");
         System.out.println("\n\nTrying to set invalid origin (APIGateway)...\n" + test + "\nSetter returned " + soTest);
@@ -256,7 +259,41 @@ public class ErrorMessageTester {
 
         soTest = test.setOrigin(null);
         System.out.println("\n\nTrying to set invalid origin (null)...\n" + test + "\nSetter returned " + soTest);
-
     }
+    
+    /**
+     * Tests the equals() method
+     */
+    public static void testEquals() {
+        System.out.println("\n==============================================");
+        System.out.println("TESTING equals():\n");
+
+        ErrorMessage original = new ErrorMessage(404, "File Not Found", "The system could not locate the requested file.", "LOW", true, "FileError");
+        ErrorMessage test = new ErrorMessage(500, "Server Error", "An unexpected server crash occurred.", "HIGH", false, "NetworkError");
+
+        //- mismatching object on both instance vars (returns false)
+		System.out.println("Testing both instance variables don't match:");
+		System.out.println("Are error messages the same? " + original.equals(test));
+
+		//- mismatching object on one value only (returns false)
+		test.setAll(404, "Bad Request", "The system could not locate the requested file.", "LOW", true, "FileError");
+		System.out.println("\nTesting only values don't match:");
+		System.out.println("Are error messages the same? " + original.equals(test));
+		
+		//- mismatching object on severity only (returns false)
+		test.setAll(404, "File Not Found", "The system could not locate the requested file.", "MEDIUM", true, "FileError");
+		System.out.println("\nTesting only suits don't match:");
+        System.out.println("Are error messages the same? " + original.equals(test));
+        
+        //- mismatching object on retryable flag only (returns false)
+		test.setAll(404, "File Not Found", "The system could not locate the requested file.", "MEDIUM", false, "FileError");
+		System.out.println("\nTesting only suits don't match:");
+		System.out.println("Are error messages the same? " + original.equals(test));
+		
+		//- matching object, both instance vars the same (returns true)
+		test.setAll(404, "File Not Found", "The system could not locate the requested file.", "LOW", true, "FileError");
+		System.out.println("\nTesting both instance variables match:");
+		System.out.println("Are error messages the same? " + original.equals(test));
+	}
 
 }
