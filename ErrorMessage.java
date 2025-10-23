@@ -354,6 +354,64 @@ public abstract class ErrorMessage {
 		}
 		return isPresent;
 	}
+
+	/**
+	 * Determines a playful diagnosis based on the user's quiz score.
+	 * 
+	 * @param score the number of correct answers (0-20)
+	 * @return a humorous diagnosis label
+	 * @throws IllegalArgumentException if score is negative or greater than 20
+	 */
+	public String diagnose(int score) throws IllegalArgumentException {
+		if (score < 0 || score > 20) {
+			throw new IllegalArgumentException("Score must be between 0 and 20");
+		}
+
+		if (score >= 18) {
+			return "Certified Tech Oracle";
+		} else if (score >= 16) {
+			return "Full-Stack Superhero";
+		} else if (score >= 13) {
+			return "Bug Whisperer in Training";
+		} else if (score >= 10) {
+			return "Casual Coder with Potential";
+		} else if (score >= 6) {
+			return "Reboot Recommended: Self-Esteem.dll Missing";
+		} else if (score >= 1) {
+			return "User Operating on Safe Mode"; //I want to make a new label for this one, I don't like this one
+		} else {
+			return "Error 404: Knowledge Not Found";
+		}
+	}
+	
+	/**
+	 * Determines humorous advice based on the user's quiz performance.
+	 * 
+	 * @param score the number of correct answers (0-20)
+	 * @return a witty suggestion for improvement
+	 * @throws IllegalArgumentException if score is negative or greater than 20
+	 */
+	public String advice(int score) throws IllegalArgumentException {
+		if (score < 0 || score > 20) {
+			throw new IllegalArgumentException("Score must be between 0 and 20");
+		}
+
+		if (score >= 18) {
+			return "You've transcended debugging - reality bends to your syntax.";
+		} else if (score >= 16) {
+			return "You're practically debugging reality itself.";
+		} else if (score >= 13) {
+			return "Maybe update your firmware and try again?";
+		} else if (score >= 10) {
+			return "Keep practicing - your stack trace has promise!";
+		} else if (score >= 6) {
+			return "Try restarting your brain and reloading some coffee.";
+		} else if (score >= 1) {
+			return "Small errors today prevent big crashes tomorrow."; //I don't like this advice, help me change it
+		} else {
+			return "Achievement Unlocked: You've reached rock bottom of the stack trace."; //I don't like this advice either, help me change it
+		}
+	}
 	
 	/*** ABSTRACT METHODS ***/
 	public abstract String getPrompt();
