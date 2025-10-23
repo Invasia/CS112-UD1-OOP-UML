@@ -1,14 +1,15 @@
 public class ErrorMessageTester {
     public static void main(String[] args) {
+
+        /*** CONSTRUCTORS ***/
         //ErrorMessageTester.testDefaultConstructor();
 
         //ErrorMessageTester.testFullConstructor();
 
         //ErrorMessageTester.testCopyConstructor();
 
-        //ErrorMessageTester.testToString();
-
-        //ErrorMessageTester.testSetCode();
+        /*** MUTATORS ***/
+        ErrorMessageTester.testSetCode();
 
         //ErrorMessageTester.testSetTitle();
 
@@ -17,6 +18,20 @@ public class ErrorMessageTester {
         //ErrorMessageTester.testSetRetryable();
 
         //ErrorMessageTester.testSetOrigin();
+
+        /*** ACCESSORS ***/
+        //ErrorMessageTester.testGetCode();
+
+        //ErrorMessageTester.testGetDetails();
+
+        //rrorMessageTester.testGetSeverity();
+
+        //ErrorMessageTester.testGetRetryable();
+
+        //ErrorMessageTester.testGetOrigin();
+
+        /*** REQUIRED METHODS ***/
+        //ErrorMessageTester.testToString();
 
         //ErrorMessageTester.testEquals();
 
@@ -72,7 +87,7 @@ public class ErrorMessageTester {
     }
 
     /**
-     * Tests the copy constructo
+     * Tests the copy constructor
      */
     public static void testCopyConstructor() {
         System.out.println("\n==============================================");
@@ -134,23 +149,20 @@ public class ErrorMessageTester {
         ErrorMessage test = new ErrorMessage();
 
         scTest = test.setCode(707);
-        System.out.println("Trying to set 707...\n" + test + "Setter returned " + scTest);
+        System.out.println("Trying to set 707...\n" + test + "\nSetter returned " + scTest);
 
         scTest = test.setCode(1340);
-        System.out.println("\n\nTrying to set 1340...\n" + test + "Setter returned " + scTest);
+        System.out.println("\n\nTrying to set 1340...\n" + test + "\nSetter returned " + scTest);
 
         //Invalid data tests
         scTest = test.setCode(12);
-        System.out.println("\n\nTrying to set invalid value 12...\n" + test + "\nSetter returned " +
-                scTest + "\nRandom number was generated instead because of invalid value");
+        System.out.println("\n\nTrying to set invalid value 12...\n" + test + "\nSetter returned " + scTest);
 
         scTest = test.setCode(0);
-        System.out.println("\n\nTrying to set invalid value 0...\n" + test + "\nSetter returned " +
-                scTest + "\nRandom number was generated instead because of invalid value");
+        System.out.println("\n\nTrying to set invalid value 0...\n" + test + "\nSetter returned " + scTest);
 
         scTest = test.setCode(-404);
-        System.out.println("\n\nTrying to set invalid value -404...\n" + test + "\nSetter returned " +
-                scTest + "\nRandom number was generated instead because of invalid value");
+        System.out.println("\n\nTrying to set invalid value -404...\n" + test + "\nSetter returned " + scTest);
     }
     
     /**
@@ -168,7 +180,8 @@ public class ErrorMessageTester {
         System.out.println(
                 "Trying to set valid title \"Null Pointer Exception\"...\n" + test + "\nSetter returned " + stTest);
 
-        stTest = test.setTitle("");
+        //Invalid data tests
+                stTest = test.setTitle("");
         System.out.println(
                 "\n\nTrying to set invalid title \"\"...\n" + test + "\nSetter returned " + stTest);
 
@@ -195,6 +208,7 @@ public class ErrorMessageTester {
         ssTest = test.setSeverity("LOW");
         System.out.println("\n\nTrying to set valid severity (LOW)...\n" + test + "\nSetter returned " + ssTest);
 
+        //Invalid data tests
         ssTest = test.setSeverity("EXTREME");
         System.out.println("\n\nTrying to set invalid severity (EXTREME)...\n" + test + "\nSetter returned " + ssTest);
 
@@ -247,6 +261,7 @@ public class ErrorMessageTester {
         soTest = test.setOrigin("NetworkError");
         System.out.println("\n\nTrying to set valid origin (NetworkError)...\n" + test + "\nSetter returned " + soTest);
 
+        //Invalid data tests
         soTest = test.setOrigin("networkerror");
         System.out
                 .println("\n\nTrying to set invalid origin (networkerror)...\n" + test + "\nSetter returned " + soTest);
@@ -260,6 +275,136 @@ public class ErrorMessageTester {
         soTest = test.setOrigin(null);
         System.out.println("\n\nTrying to set invalid origin (null)...\n" + test + "\nSetter returned " + soTest);
     }
+
+    /**
+     * Tests the getCode() method
+     */
+    public static void testGetCode() {
+        System.out.println("\n==============================================");
+        System.out.println("TESTING getCode():\n");
+
+        ErrorMessage gcTest = new ErrorMessage();
+
+        System.out.println("getCode should be default value " + ErrorMessage.DEFAULT_CODE + ": " + gcTest.getCode());
+
+		gcTest.setAll(707, "Network Timeout", "The request took too long to complete.", "MEDIUM", true, "NetworkError"); 
+        System.out.println("Changed value of ErrorMessage getCode should be 707: " + gcTest.getCode());
+        
+        //Invalid data tests
+        gcTest.setAll(12, "Network Timeout", "The request took too long to complete.", "LOW", true, "HumanError"); 
+        System.out.println("\n\nTrying to get invalid value 12... Getter returned: " + gcTest.getCode());
+
+        gcTest.setAll(0, "Network Timeout", "The request took too long to complete.", "LOW", true, ""); 
+        System.out.println("\nTrying to get invalid value 0... Getter returned: " + gcTest.getCode());
+
+        gcTest.setAll(-404, "Network Timeout", "The request took too long to complete.", "LOW", true, null); 
+        System.out.println("\nTrying to get invalid value -404... Getter returned: " + gcTest.getCode());
+    }
+
+    /**
+     * Tests the getTitle() method
+     */
+    public static void testGetDetails() {
+        System.out.println("\n==============================================");
+        System.out.println("TESTING getDetails():\n");
+
+        ErrorMessage gdTest = new ErrorMessage();
+
+        System.out.println(
+                "getDetails should be default value \"" + ErrorMessage.DEFAULT_DETAILS + "\": " + gdTest.getDetails());
+        
+
+        gdTest.setAll(707, "Network Timeout", "The network is sitting in the corner looking resentful.", "MEDIUM", true,
+                    "NetworkError"); 
+        System.out.println(
+                "Changed value of ErrorMessage getDetails should have changed (The network is sitting in the corner looking resentful.): "
+                + gdTest.getDetails());
+                
+        //Invalid data tests
+        gdTest.setAll(707, "Network Timeout", "", "MEDIUM", true, "NetworkError"); 
+        System.out.println("\n\nTrying to get invalid value (\"\")... Getter returned: " + gdTest.getDetails());
+
+        gdTest.setAll(707, "Network Timeout", null, "MEDIUM", true, "NetworkError"); 
+        System.out.println("\nTrying to get invalid value null... Getter returned: " + gdTest.getDetails());
+    }
+
+    /**
+     * Tests the getSeverity() method
+     */
+    public static void testGetSeverity() {
+        System.out.println("\n==============================================");
+        System.out.println("TESTING getSeverity():\n");
+
+        ErrorMessage gsTest = new ErrorMessage();
+
+        System.out.println("getSeverity should be default value " + ErrorMessage.DEFAULT_SEVERITY + ": " + gsTest.getSeverity());
+
+		gsTest.setAll(707, "Network Timeout", "The request took too long to complete.", "HIGH", true, "NetworkError"); 
+        System.out.println("Changed value of ErrorMessage getSeverity should be HIGH: " + gsTest.getSeverity());
+        
+        //Invalid data tests
+        gsTest.setAll(707, "Network Timeout", "The request took too long to complete.", "EXTREME", true, "NetworkError"); 
+        System.out.println("\n\nTrying to get invalid value EXTREME... Getter returned: " + gsTest.getSeverity());
+
+        gsTest.setAll(707, "Network Timeout", "The request took too long to complete.", "", true, "NetworkError"); 
+        System.out.println("\nTrying to get invalid value (\"\")... Getter returned: " + gsTest.getSeverity());
+
+        gsTest.setAll(707, "Network Timeout", "The request took too long to complete.", null, true, "NetworkError"); 
+        System.out.println("\nTrying to get invalid value null... Getter returned: " + gsTest.getSeverity());
+    }
+
+    /**
+     * Tests the getRetryable() method
+     */
+    public static void testGetRetryable() {
+        System.out.println("\n==============================================");
+        System.out.println("TESTING getRetryable():\n");
+
+        ErrorMessage grTest = new ErrorMessage();
+
+        System.out.println("getRetryable should be default value (" + ErrorMessage.DEFAULT_RETRYABLE + "): " + grTest.getRetryable());
+
+		//Testing MEDIUM + true
+        grTest.setAll(707, "Network Timeout", "The request took too long to complete.", "MEDIUM", true, "NetworkError"); 
+        System.out.println("Changed value -> retryable should be true: " + grTest.getRetryable());
+        
+        //Testing HIGH + true with getSeverity()
+        grTest.setAll(707, "Network Timeout", "The request took too long to complete.", "HIGH", true, "NetworkError"); 
+        System.out.println("Attempted HIGH+true (should fail). Severity should still be MEDIUM, retryable still (true): "
+                + grTest.getRetryable() + ", " + grTest.getRetryable());
+                            
+        //Testing HIGH with retryable enabled
+        grTest.setAll(707, "Network Timeout", "The request took too long to complete.", "HIGH", false, "NetworkError"); 
+        boolean changed = grTest.setRetryable(true);
+        System.out.println("With HIGH severity, setRetryable(true) returned: " + changed + " | retryable now: "
+                            + grTest.getRetryable());
+        
+    }
+
+    /**
+     * Tests the getOrigin() method
+     */
+    public static void testGetOrigin() {
+        System.out.println("\n==============================================");
+        System.out.println("TESTING getOrigin():\n");
+
+        ErrorMessage goTest = new ErrorMessage();
+
+        System.out.println("getOrigin should be default value " + ErrorMessage.DEFAULT_ORIGIN + ": " + goTest.getOrigin());
+
+		goTest.setAll(707, "Network Timeout", "The request took too long to complete.", "LOW", true, "UserError"); 
+        System.out.println("Changed value of ErrorMessage getOrigin should be UserError: " + goTest.getOrigin());
+        
+        //Invalid data tests
+        goTest.setAll(707, "Network Timeout", "The request took too long to complete.", "LOW", true, "HumanError"); 
+        System.out.println("\n\nTrying to get invalid value HumanError... Getter returned: " + goTest.getOrigin());
+
+        goTest.setAll(707, "Network Timeout", "The request took too long to complete.", "LOW", true, ""); 
+        System.out.println("\nTrying to get invalid value (\"\")... Getter returned: " + goTest.getOrigin());
+
+        goTest.setAll(707, "Network Timeout", "The request took too long to complete.", "LOW", true, null); 
+        System.out.println("\nTrying to get invalid value null... Getter returned: " + goTest.getOrigin());
+    }
     
     /**
      * Tests the equals() method
@@ -268,8 +413,10 @@ public class ErrorMessageTester {
         System.out.println("\n==============================================");
         System.out.println("TESTING equals():\n");
 
-        ErrorMessage original = new ErrorMessage(404, "File Not Found", "The system could not locate the requested file.", "LOW", true, "FileError");
-        ErrorMessage eqTest = new ErrorMessage(500, "Server Error", "An unexpected server crash occurred.", "HIGH", false, "NetworkError");
+        ErrorMessage original = new ErrorMessage(404, "File Not Found",
+                "The system could not locate the requested file.", "LOW", true, "FileError");
+        ErrorMessage eqTest = new ErrorMessage(500, "Server Error", "An unexpected server crash occurred.", "HIGH",
+                false, "NetworkError");
 
         //- mismatching object on both instance vars (returns false)
 		System.out.println("Testing both instance variables don't match:");

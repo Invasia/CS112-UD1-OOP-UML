@@ -56,7 +56,7 @@
  * -------------------------------------------------------
  */
 
-public abstract class ErrorMessage {
+public class ErrorMessage {
 
 	/*** CONSTANT VARIABLES ***/
 	public static final int DEFAULT_CODE = 404;
@@ -414,9 +414,9 @@ public abstract class ErrorMessage {
 	}
 	
 	/*** ABSTRACT METHODS ***/
-	public abstract String getPrompt();
+	/*public abstract String getPrompt();
 	public abstract String[] getChoices();
-	public abstract int getCorrectChoiceIndex();
+	public abstract int getCorrectChoiceIndex();*/
 
 
 }
