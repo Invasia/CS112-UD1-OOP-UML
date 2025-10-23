@@ -45,7 +45,7 @@ public class UserError extends ErrorMessage {
 	/*** QUESTION BANK  ***/
 	//Recall parallel arrays refers to two or more arrays of the same size whose idices are closely related + order matters!
 	private static final int[] CODES = {
-		101, 230, 999, 909, 123 
+		101, 230, 999, 909, 123, 321, 401
 	};
 
 	private static final String[] TITLES = {
@@ -53,7 +53,10 @@ public class UserError extends ErrorMessage {
 		"Caps Lock Mishap",
 		"Unknown Command",
 		"Message Sent to Wrong Chat",
-		"Reply-All Disaster"
+		"Reply-All Disaster",
+		"Wrong File Type",
+		"Password Has Extra Space"
+		
 	};
 
 	private static final String[] DETAILS = {
@@ -62,6 +65,8 @@ public class UserError extends ErrorMessage {
 		"You typed an invalid command.",
 		"Oops! You sent a message to the wrong person.",
 		"You accidentally emailed the entire company.",
+		"Tried to upload a .jpg where a .pdf was required.",
+		"Login fails because a sneaky space hitched a ride."
 	};
 
 	private static final String[] PROMPTS = {
@@ -70,18 +75,22 @@ public class UserError extends ErrorMessage {
 		"Why did this happen?",
 		"What should you do next?",
 		"What's your next move?",
+		"What should you do?",
+		"Likely fix?"
 	};
 
 	private static final String[][] CHOICES = {
-		{ "You forgot to attach file.", "Outlook exploded.", "The internet ate your homework." },
-		{ "Calmly retype your password", "Smash the keyboard.", "Blame IT." },
-		{ "You typed an invalid command.", "The computer hates fun.", "Unicode overload." },
-		{ "Delete the app.", "Move to another country.", "Pretend it was intentional." },
-		{ "Blame your cat.", "Send another apology.", "Hide under your desk." }
+		{ "You forgot to attach file", "Outlook exploded", "The internet ate your homework" },
+		{ "Blame IT", "Smash the keyboard", "Calmly retype your password" },
+		{ "The computer hates fun.", "You typed an invalid command", "Unicode overload" },
+		{ "Delete the app", "Move to another country", "Pretend it was intentional" },
+		{ "Blame your cat", "Send another apology", "Hide under your desk" },
+		{ "Convert/export to PDF", "Rename .jpg to .pdf", "Convert it into a GIF then email a complaint to IT" },
+		{ "Switch accounts", "Change your keyboard", "Retype the password carefully (no spaces)" }
 	};
 
 	private static final int[] CORRECT = {
-		0, 0, 0, 2, 1
+		0, 2, 1, 2, 1, 0, 2
 	};
 
 	private final int index; //which question in this bank
@@ -134,7 +143,7 @@ public class UserError extends ErrorMessage {
 	 */
 	private static int validateIndex(int index) throws IllegalArgumentException {
 		if (index < 0 || index >= CODES.length) {
-			throw new IllegalArgumentException("FileError index out of range: " + index);
+			throw new IllegalArgumentException("UserError index out of range: " + index);
 		}
 		return index;
 	}

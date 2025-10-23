@@ -2,7 +2,7 @@
  * NetworkError.java - Represents a type of (mock) error message that will be later 
  * formatted into a question for the Error Message Quiz program
  * 
- * This class stores information about an error code by including its numeric code, title, short-detailed description,
+ * This subclass stores information about an error code by including its numeric code, title, short-detailed description,
  * severity level, whether the operation can be retried, and where the error originated from.
  * 
  * 
@@ -45,39 +45,47 @@ public class NetworkError extends ErrorMessage {
 	/*** QUESTION BANK  ***/
 	//Recall parallel arrays refers to two or more arrays of the same size whose idices are closely related + order matters!
 	private static final int[] CODES = {
-		408, 504, 302, 999, 
+		408, 504, 302, 999, 429, 502
 	};
 
 	private static final String[] TITLES = {
 		"Request Timeout",
 		"Gateway Timeout",
 		"Redirect Loop",
-		"DNS Error"
+		"DNS Error",
+		"Too Many Requests",
+		"Bad Gateway"
 	};
 
 	private static final String[] DETAILS = {
 		"The Wi-Fi went to make a sandwich.",
 		"The internet ghosted you.",
 		"You're going in circles'.",
-		"The web went on vacation."
+		"The web went on vacation.",
+		"You rate-limited yourself. The server needs a breather.",
+		"The upstream server is having a mood."
 	};
 
 	private static final String[] PROMPTS = {
 		"What's the best advice here?",
-		"What should you do",
+		"What should you do?",
 		"What's the best fix?",
-		"How do you fix it?"
+		"How do you fix it?",
+		"Best fix?",
+		"What should you do?"
 	};
 
 	private static final String[][] CHOICES = {
-		{ "Try again later.", "Throw your router out the window.", "Wait for the sandwich to finish." },
-		{ "Check your Wi-Fi", "Cry quietly.", "Delete the internet." },
-		{ "Clear your cookies.", "Keep spinning.", "Sacrifice a USB." },
-		{ "Check your connection settings.", "Try yelling at your router.", "Wait for the web to return from Hawaii." }
+		{ "Throw your router out the window", "Try again later", "Wait for the sandwich to finish" },
+		{ "Delete the internet", "Cry quietly", "Check your Wi-Fi" },
+		{ "Clear your cookies", "Keep spinning", "Sacrifice a USB" },
+		{ "Try yelling at your router", "Check your connection settings", "Wait for the web to return from Hawaii" },
+		{ "Open more tabs", "Spam refresh faster", "Wait a bit and try again" },
+		{ "Try again later or check the status page", "Reset your BIOS", "Buy a gold-plated Ethernet cable" }
 	};
 
 	private static final int[] CORRECT = {
-		0, 0, 0, 0
+		1, 2, 0, 1, 2, 0
 	};
 
 	private final int index; //which question in this bank
@@ -130,7 +138,7 @@ public class NetworkError extends ErrorMessage {
 	 */
 	private static int validateIndex(int index) throws IllegalArgumentException {
 		if (index < 0 || index >= CODES.length) {
-			throw new IllegalArgumentException("FileError index out of range: " + index);
+			throw new IllegalArgumentException("NetworkError index out of range: " + index);
 		}
 		return index;
 	}
