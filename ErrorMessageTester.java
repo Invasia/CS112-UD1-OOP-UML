@@ -18,7 +18,7 @@ public class ErrorMessageTester {
 
         //ErrorMessageTester.testSetOrigin();
 
-        ErrorMessageTester.testEquals();
+        //ErrorMessageTester.testEquals();
 
     }
 

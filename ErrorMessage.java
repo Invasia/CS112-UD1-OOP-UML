@@ -3,7 +3,7 @@
  * formatted into a question for the Error Message Quiz program
  * 
  * This class stores information about an error code by including its numeric code, title, short-detailed description,
- * severity level, whether the operation can be retried, and where the error originated from. It
+ * severity level, whether the operation can be retried, and where the error originated from.
  * 
  * 
  * Class Invariant:
@@ -21,7 +21,7 @@
 /*
  * UML CLASS DIAGRAM:
  * -------------------------------------------------------
- *   ErrorMessage
+ *   ErrorMessage {abstract}
  * -------------------------------------------------------
  * - code : int
  * - title : String
@@ -47,11 +47,17 @@
  * + getRetryable() : boolean
  * + getOrigin() : String
  * + toString() : String
- * + equals(otherErrorMessage : ErrorMessage) : boolean
+ * + equals(other : Object) : boolean
+ * - isInArray(allowedValues : String[], candidate : String) : boolean
+ * + getPrompt() : String
+ * + getChoices : String[]
+ * + getCorrectChoiceIndex() : int
+ * + diagnose() : String
+ * + advice() : String
  * -------------------------------------------------------
  */
 
-public class ErrorMessage {
+public abstract class ErrorMessage {
 
 	/*** CONSTANT VARIABLES ***/
 	public static final int DEFAULT_CODE = 404;
@@ -124,11 +130,11 @@ public class ErrorMessage {
 	 * @return true if the code is valid, false if a random one was generated
 	 */
 	public boolean setCode(int code) {
-		if (ErrorMessage.isValidCode(code)) {
+		if (code >= 100 && code <= 9999) {
 			this.code = code;
 			return true;
 		} else {
-			this.code = ErrorMessage.generateRandomCode(); //fallback
+			this.code = 9999;
 			return false;
 		}
 	}
@@ -151,7 +157,7 @@ public class ErrorMessage {
 
 
 	/**
-	 * Sets a detailed, human-readable explaination of what went wrong
+	 * Sets a detailed, human-readable explanation of what went wrong
 	 * 
 	 * @param details detailed description of what went wrong
 	 * @return true if the details is valid, false otherwise
@@ -174,12 +180,14 @@ public class ErrorMessage {
 	 * @return true if the severity is valid, false otherwise
 	 */
 	public boolean setSeverity(String severity) {
-		if (ErrorMessage.isInArray(VALID_SEVERITY, severity)) {
-			this.severity = severity;
-			return true;
-		} else {
+		if (!ErrorMessage.isInArray(VALID_SEVERITY, severity)) {
 			return false;
 		}
+		if ("HIGH".equals(severity) && this.retryable) { //Enforces if severity is HIGH, retryable must be false
+			return false;
+		}
+		this.severity = severity;
+		return true;
 	}
 
 	/**
@@ -250,7 +258,7 @@ public class ErrorMessage {
 	}
 
 	/**
-	 * Gets a detailed, human-readable explaination of what went wrong
+	 * Gets a detailed, human-readable explanation of what went wrong
 	 * 
 	 * @return detailed description of what went wrong
 	 */
@@ -322,18 +330,6 @@ public class ErrorMessage {
 		}
 	}
 
-	
-	/*** VALIDITY METHODS ***/
-
-	/**
-	 * Validates that the given code is within the acceptable range for an typical error code
-	 * 
-	 * @param code 3-4 digit integer error code (100-9999)
-	 * @return true if the code is 3-4 digits long, false otherwise
-	 */
-	public static boolean isValidCode(int code) {
-		return code >= 100 && code <= 9999;
-	}
 
 	/*** EXTRA METHODS ***/
 	/**
@@ -344,39 +340,26 @@ public class ErrorMessage {
 	 * @param candidate 		the value being validated before assignment
 	 * @return true if candidate matches exactly one of the allowed/valid values, false otherwise
 	 */
-	private static boolean isInArray(String[] allowedValues, String candidate) { 
-        if (allowedValues == null || candidate == null) { 
-            return false; 
-        }
-
-        //from this point, compiler knows our array exists; proceed below
-        int location = 0;
-        boolean isPresent = false; //false bc we haven't found it yet
-
-        while (!isPresent && location < allowedValues.length) { 
-            isPresent = allowedValues[location].equals(candidate);
-            location++;
-        }
-        return isPresent;
-    }
-
-	/**
-	 * Generates a random integer code with either 3 or 4 digits.
-	 * Uses `Math.Random()` to produce a random value
-	 * 
-	 * @return an integer between 100-9999, representing a random 3- or 4-digit error code
-	 */
-	public static int generateRandomCode() {
-		if (Math.random() < 0.5) {
-			//exactly 3 digits 100-999
-			return (int) (Math.random() * 900) + 100;
-		} else {
-			//exactly 4 digits 1000-9999
-			return (int) (Math.random() * 9000) + 1000;
+	private static boolean isInArray(String[] allowedValues, String candidate) {
+		if (allowedValues == null || candidate == null) {
+			return false;
 		}
+
+		//from this point, compiler knows our array exists; proceed below
+		int location = 0;
+		boolean isPresent = false; //false bc we haven't found it yet
+
+		while (!isPresent && location < allowedValues.length) {
+			isPresent = allowedValues[location].equals(candidate);
+			location++;
+		}
+		return isPresent;
 	}
 	
 	
+	public abstract String getPrompt();
+	public abstract String[] getChoices();
+	public abstract int getCorrectChoiceIndex();
 
 
 }
