@@ -48,15 +48,15 @@
  * + toString() : String
  * + equals(other : Object) : boolean
  * - isInArray(allowedValues : String[], candidate : String) : boolean
- * + getPrompt() : String[] {abstract}
+ * + getPrompt() : String {abstract}
  * + getChoices : String[] {abstract}
- * + getCorrectChoiceIndex() : int[] {abstract}
- * + diagnose() : String
- * + advice() : String
+ * + getCorrectChoiceIndex() : int {abstract}
+ * + diagnose(score : int) : String
+ * + advice(score : int) : String
  * -------------------------------------------------------
  */
 
-public class ErrorMessage {
+public abstract class ErrorMessage {
 
 	/*** CONSTANT VARIABLES ***/
 	public static final int DEFAULT_CODE = 404;
@@ -96,10 +96,10 @@ public class ErrorMessage {
 	 * @param retryable 	whether the operation can be retried
 	 * @param origin 		the source of the error
 	 */
-	public ErrorMessage(int code, String title, String details, String severity, boolean retryable, String origin) {
+	public ErrorMessage(int code, String title, String details, String severity, boolean retryable, String origin) throws IllegalArgumentException {
 		if (!this.setAll(code, title, details, severity, retryable, origin)) {
-			System.out.println("ERROR: bad data given to full constructor. Shutting down...");
-			System.exit(0);
+			throw new IllegalArgumentException("Invalid ErrorMessage data provided to full constructor");
+			
 		}
 	}
 
@@ -109,15 +109,13 @@ public class ErrorMessage {
 	 *
 	 * @param original ErrorMessage object to be copied
 	 */
-	public ErrorMessage(ErrorMessage original) {
-		if(original != null) {
-			this.setAll(original.code, original.title, original.details, original.severity,
-						original.retryable, original.origin);
-		} else {
-			System.out.println("ERROR: copy constructor given NULL. Shutting down...");
-			System.exit(0);
-		}
+	public ErrorMessage(ErrorMessage original) throws IllegalArgumentException {
+		if (original == null) {
+			throw new IllegalArgumentException("Invalid ErrorMessage data provided to copy constructor");
+		} 
+		this.setAll(original.code, original.title, original.details, original.severity, original.retryable, original.origin);
 	}
+	
 
 	/*** MUTATOR METHODS (SETTERS) ***/
 	
@@ -414,9 +412,9 @@ public class ErrorMessage {
 	}
 	
 	/*** ABSTRACT METHODS ***/
-	/*public abstract String getPrompt();
+	public abstract String getPrompt();
 	public abstract String[] getChoices();
-	public abstract int getCorrectChoiceIndex();*/
+	public abstract int getCorrectChoiceIndex();
 
 
 }

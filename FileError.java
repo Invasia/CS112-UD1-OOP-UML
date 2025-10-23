@@ -27,7 +27,7 @@
  * - TITLES : String[] 				//static constant
  * - DETAILS : String[] 			//static constant
  * - PROMPTS : String[] 			//static constant
- * - CHOICES : String [][]			//static constant
+ * - CHOICES : String[][]			//static constant
  * - CORRECT : int[] 				//static constant
  * -------------------------------------------------------
  * + FileError()
