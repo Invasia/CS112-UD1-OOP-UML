@@ -7,7 +7,6 @@
  * 
  * 
  * Class Invariant:
- * - code must be between 100 and 9999 (3-4 digits)
  * - title and details must not be null or empty
  * - severity must be one of the following exact values: "LOW", "MEDIUM", "HIGH"
  * - origin must be one of the following exact values: "NetworkError", "FileError", "UserError"
@@ -49,9 +48,9 @@
  * + toString() : String
  * + equals(other : Object) : boolean
  * - isInArray(allowedValues : String[], candidate : String) : boolean
- * + getPrompt() : String
- * + getChoices : String[]
- * + getCorrectChoiceIndex() : int
+ * + getPrompt() : String[] {abstract}
+ * + getChoices : String[] {abstract}
+ * + getCorrectChoiceIndex() : int[] {abstract}
  * + diagnose() : String
  * + advice() : String
  * -------------------------------------------------------
@@ -356,7 +355,7 @@ public abstract class ErrorMessage {
 		return isPresent;
 	}
 	
-	
+	/*** ABSTRACT METHODS ***/
 	public abstract String getPrompt();
 	public abstract String[] getChoices();
 	public abstract int getCorrectChoiceIndex();

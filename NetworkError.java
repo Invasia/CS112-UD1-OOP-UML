@@ -7,7 +7,6 @@
  * 
  * 
  * Class Invariant:
- * - code must be between 100 and 9999 (3-4 digits)
  * - title and details must not be null or empty
  * - severity must be one of the following exact values: "LOW", "MEDIUM", "HIGH"
  * - origin must be one of the following exact values: "NetworkError", "FileError", "UserError"
@@ -21,77 +20,79 @@
 /*
  * UML CLASS DIAGRAM:
  * -------------------------------------------------------
- *  NetworkError
+ *  NetworkError : extends ErrorMessage
  * -------------------------------------------------------
- *
+ * - index : int
+ * - CODES : int[] 					//static constant
+ * - TITLES : String[] 				//static constant
+ * - DETAILS : String[] 			//static constant
+ * - PROMPTS : String[] 			//static constant
+ * - CHOICES : String [][]			//static constant
+ * - CORRECT : int[] 				//static constant
  * -------------------------------------------------------
  * + NetworkError()
- * + NetworkError(code : int, title : String, details : String, severity : String, retryable : boolean, origin  : String)
+ * + NetworkError(index : int)
  * + NetworkError(original : NetworkError)
+ * - validateIndex : int
+ * + getPrompt() : String
+ * + getChoices() : String[]
+ * + getCorrectChoiceIndex() : int
+ * + size() : int //static
  * -------------------------------------------------------
  */
 
 public class NetworkError extends ErrorMessage {
-    /*** CONSTANT VARIABLES ***/
-	/*** QUESTION BANK FOR UserError ***/
+	/*** QUESTION BANK  ***/
 	//Recall parallel arrays refers to two or more arrays of the same size whose idices are closely related + order matters!
-	private static final int[] CODES = { 101, 230, 999, 123 }; //FIXME Fix constant variables
-	private static final String[] TITLES = {
-		"Forgot Attachment",
-		"Caps Lock Mishap",
-		"Unknown Command",
-		"Message Sent to Wrong Chat",
-		"Reply-All Disaster"
-	};
-	private static final String[] DETAILS = {
-		"You pressed send without attaching the file.",
-		"Caps Lock was on during password entry.",
-		"You typed an invalid command.",
-		"Oops! You sent a message to the wrong person.",
-		"You accidentally emailed the entire company.",
-	};
-	 
-	private static final String[] PROMPTS = {
-		"What does this usually mean?",
-		"What's the fix?",
-		"Why did this happen?",
-		"What should you do next?",
-		"What's your next move?",
+	private static final int[] CODES = {
+		408, 504, 302, 999, 
 	};
 
-	private static final String[] CHOICES = {
-		{"", "", ""},
-		{"", "", ""},
-		{"", "", ""},
-		{"", "", ""},
-		{"", "", ""},
+	private static final String[] TITLES = {
+		"Request Timeout",
+		"Gateway Timeout",
+		"Redirect Loop",
+		"DNS Error"
+	};
+
+	private static final String[] DETAILS = {
+		"The Wi-Fi went to make a sandwich.",
+		"The internet ghosted you.",
+		"You're going in circles'.",
+		"The web went on vacation."
+	};
+
+	private static final String[] PROMPTS = {
+		"What's the best advice here?",
+		"What should you do",
+		"What's the best fix?",
+		"How do you fix it?"
+	};
+
+	private static final String[][] CHOICES = {
+		{ "Try again later.", "Throw your router out the window.", "Wait for the sandwich to finish." },
+		{ "Check your Wi-Fi", "Cry quietly.", "Delete the internet." },
+		{ "Clear your cookies.", "Keep spinning.", "Sacrifice a USB." },
+		{ "Check your connection settings.", "Try yelling at your router.", "Wait for the web to return from Hawaii." }
 	};
 
 	private static final int[] CORRECT = {
-		0, 0, 0, 2, 1
+		0, 0, 0, 0
 	};
 
 	private final int index; //which question in this bank
 	
+	/*** CATEGORY DEFAULTS ***/
 	public static final String DEFAULT_SEVERITY = "LOW";
 	public static final boolean DEFAULT_RETRYABLE = true;
-	public static final String DEFAULT_ORIGIN = "UserError";
-
-	/*** INSTANCE VARIABLES ***/
-	private int code;
-	private String title;
-	private String details;
-	private String severity;
-	private boolean retryable; //used in tester class, not Main
-	private String origin;
+	public static final String DEFAULT_ORIGIN = "NetworkError";
 
 	/*** CONSTRUCTOR METHODS ***/
 	/**
-	 * Default constructor, builds default ErrorMessage object
+	 * Default constructor, will default to the first question
 	 */
 	public NetworkError() {
-		this(NetworkError.DEFAULT_CODE, NetworkError.DEFAULT_TITLE, NetworkError.DEFAULT_DETAILS, NetworkError.DEFAULT_SEVERITY,
-				NetworkError.DEFAULT_RETRYABLE, NetworkError.DEFAULT_ORIGIN);
+		this(0); //avoids referencing an uninitialized variable
 		
 	}
 
@@ -99,40 +100,81 @@ public class NetworkError extends ErrorMessage {
 	 * Full constructor builds object with all data for instance variables provided.
 	 * If arguments are not valid, program shuts down with error message
 	 * 
-	 * @param code      	3-4 digit integer error code (100-9999)
-	 * @param title     	short label describing the error
-	 * @param details   	detailed description of what went wrong
-	 * @param severity  	the level of seriousness of an error
-	 * @param retryable 	whether the operation can be retried
-	 * @param origin 		the source of the error
+	 * @param index
 	 */
-	public NetworkError(int code, String title, String details, String severity, boolean retryable, String origin) {
-		super(code, title, details, severity, retryable, origin);
+	public NetworkError(int index) {
+		super(NetworkError.CODES[validateIndex(index)], NetworkError.TITLES[index], NetworkError.DETAILS[index],
+				NetworkError.DEFAULT_SEVERITY, NetworkError.DEFAULT_RETRYABLE, NetworkError.DEFAULT_ORIGIN);
+		this.index = index;
 	}
 
 	/**
 	 * Copy constructor builds object with all data from ErrorMessage object provided. No
 	 * changes made to original object, no shallow copying
 	 *
-	 * @param original ErrorMessage object to be copied
+	 * @param original NetworkError object to be copied
 	 */
 	public NetworkError(NetworkError original) {
 		super(original);
+		this.index = original.index;
 	}
 
-	/*** MUTATOR METHODS (SETTERS) ***/
-	
-
-	/*** ACCESSOR METHODS (GETTERS) ***/
-	
-
-	/*** OTHER REQUIRED METHODS ***/
-
-	
-	/*** VALIDITY METHODS ***/
-
-
 	/*** EXTRA METHODS ***/
-	
+	/**
+	 * Validates that the provided question index is within range of the NetworkError question bank
+	 * If the index is invalid, an IllegalArgumentException is thrown
+	 * 
+	 * @param index the question index to validate
+	 * @return the validated index (if valid)
+	 * @throws IllegalArgumentException if the index is less than 0 or greater than or equal to CODES.length
+	 */
+	private static int validateIndex(int index) throws IllegalArgumentException {
+		if (index < 0 || index >= CODES.length) {
+			throw new IllegalArgumentException("FileError index out of range: " + index);
+		}
+		return index;
+	}
 
+	/**
+	 * Gets the quiz prompt associated with the current NetworkError question
+	 * 
+	 * @return the prompt text for this question
+	 */
+	@Override
+	public String getPrompt() {
+		return PROMPTS[index];
+	}
+
+	/**
+	 * Returns a copy of the multiple-choice options for the current question.
+	 * A defensive copy is made so that the original CHOICES array cannot be modified outside this class
+	 * 
+	 * @return an array of Strings containing the answer choices
+	 */
+	@Override
+	public String[] getChoices() {
+		String[] questionChoices = CHOICES[index];
+		String[] copyOfChoices = new String[questionChoices.length];
+		System.arraycopy(questionChoices, 0, copyOfChoices, 0, questionChoices.length); //System.arraycopy Copies elements from one array to another
+		return copyOfChoices;
+	}
+
+	/**
+	 * Gets the index of the correct answer choice for the current NetworkError question
+	 * 
+	 * @return an integer representing the correct choice index (0=A, 1=B, 2=C)
+	 */
+	@Override
+	public int getCorrectChoiceIndex() {
+		return CORRECT[index];
+	}
+
+	/**
+	 * Returns the total number of NetworkError questions available in the question bank
+	 * 
+	 * @return the total number of questions stored in this class
+	 */
+	public static int size() {
+		return CODES.length;
+	}
 }

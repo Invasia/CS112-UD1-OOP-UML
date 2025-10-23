@@ -7,7 +7,6 @@
  * 
  * 
  * Class Invariant:
- * - code must be between 100 and 9999 (3-4 digits)
  * - title and details must not be null or empty
  * - severity must be one of the following exact values: "LOW", "MEDIUM", "HIGH"
  * - origin must be one of the following exact values: "NetworkError", "FileError", "UserError"
@@ -21,21 +20,34 @@
 /*
  * UML CLASS DIAGRAM:
  * -------------------------------------------------------
- *  UserError
+ *  UserError : extends ErrorMessage
  * -------------------------------------------------------
- *
+ * - index : int
+ * - CODES : int[] 					//static constant
+ * - TITLES : String[] 				//static constant
+ * - DETAILS : String[] 			//static constant
+ * - PROMPTS : String[] 			//static constant
+ * - CHOICES : String [][]			//static constant
+ * - CORRECT : int[] 				//static constant
  * -------------------------------------------------------
  * + UserError()
- * + UserError(code : int, title : String, details : String, severity : String, retryable : boolean, origin  : String)
+ * + UserError(index : int)
  * + UserError(original : UserError)
+ * - validateIndex : int
+ * + getPrompt() : String
+ * + getChoices() : String[]
+ * + getCorrectChoiceIndex() : int
+ * + size() : int //static
  * -------------------------------------------------------
  */
 
 public class UserError extends ErrorMessage {
-	/*** CONSTANT VARIABLES ***/
-	/*** QUESTION BANK FOR UserError ***/
+	/*** QUESTION BANK  ***/
 	//Recall parallel arrays refers to two or more arrays of the same size whose idices are closely related + order matters!
-	private static final int[] CODES = { 101, 230, 999, 123 };
+	private static final int[] CODES = {
+		101, 230, 999, 909, 123 
+	};
+
 	private static final String[] TITLES = {
 		"Forgot Attachment",
 		"Caps Lock Mishap",
@@ -43,6 +55,7 @@ public class UserError extends ErrorMessage {
 		"Message Sent to Wrong Chat",
 		"Reply-All Disaster"
 	};
+
 	private static final String[] DETAILS = {
 		"You pressed send without attaching the file.",
 		"Caps Lock was on during password entry.",
@@ -50,7 +63,7 @@ public class UserError extends ErrorMessage {
 		"Oops! You sent a message to the wrong person.",
 		"You accidentally emailed the entire company.",
 	};
-	 
+
 	private static final String[] PROMPTS = {
 		"What does this usually mean?",
 		"What's the fix?",
@@ -59,12 +72,12 @@ public class UserError extends ErrorMessage {
 		"What's your next move?",
 	};
 
-	private static final String[] CHOICES = {
-		{"", "", ""},
-		{"", "", ""},
-		{"", "", ""},
-		{"", "", ""},
-		{"", "", ""},
+	private static final String[][] CHOICES = {
+		{ "You forgot to attach file.", "Outlook exploded.", "The internet ate your homework." },
+		{ "Calmly retype your password", "Smash the keyboard.", "Blame IT." },
+		{ "You typed an invalid command.", "The computer hates fun.", "Unicode overload." },
+		{ "Delete the app.", "Move to another country.", "Pretend it was intentional." },
+		{ "Blame your cat.", "Send another apology.", "Hide under your desk." }
 	};
 
 	private static final int[] CORRECT = {
@@ -73,28 +86,17 @@ public class UserError extends ErrorMessage {
 
 	private final int index; //which question in this bank
 	
+	/*** CATEGORY DEFAULTS ***/
 	public static final String DEFAULT_SEVERITY = "LOW";
 	public static final boolean DEFAULT_RETRYABLE = true;
 	public static final String DEFAULT_ORIGIN = "UserError";
 
-
-	/*** INSTANCE VARIABLES ***/
-	private int code;
-	private String title;
-	private String details;
-	private String severity;
-	private boolean retryable; //used in tester class, not Main
-	private String origin;
-
-	
-
 	/*** CONSTRUCTOR METHODS ***/
 	/**
-	 * Default constructor, builds default ErrorMessage object
+	 * Default constructor, will default to the first question
 	 */
 	public UserError() {
-		this(UserError.CODES[index], UserError.TITLES[index], UserError.DETAILS[index], UserError.DEFAULT_SEVERITY,
-				UserError.DEFAULT_RETRYABLE, UserError.DEFAULT_ORIGIN);
+		this(0); //avoids referencing an uninitialized variable
 		
 	}
 
@@ -102,60 +104,81 @@ public class UserError extends ErrorMessage {
 	 * Full constructor builds object with all data for instance variables provided.
 	 * If arguments are not valid, program shuts down with error message
 	 * 
-	 * @param code      	3-4 digit integer error code (100-9999)
-	 * @param title     	short label describing the error
-	 * @param details   	detailed description of what went wrong
-	 * @param severity  	the level of seriousness of an error
-	 * @param retryable 	whether the operation can be retried
-	 * @param origin 		the source of the error
+	 * @param index
 	 */
-	public UserError(int code, String title, String details, String severity, boolean retryable, String origin) {
-		super(code, title, details, severity, retryable, origin);
+	public UserError(int index) {
+		super(UserError.CODES[validateIndex(index)], UserError.TITLES[index], UserError.DETAILS[index], UserError.DEFAULT_SEVERITY,
+				UserError.DEFAULT_RETRYABLE, UserError.DEFAULT_ORIGIN);
+		this.index = index;
 	}
 
 	/**
 	 * Copy constructor builds object with all data from ErrorMessage object provided. No
 	 * changes made to original object, no shallow copying
 	 *
-	 * @param original ErrorMessage object to be copied
+	 * @param original UserError object to be copied
 	 */
 	public UserError(UserError original) {
 		super(original);
+		this.index = original.index;
 	}
 
-	/*** MUTATOR METHODS (SETTERS) ***/
-	
-
-	/*** ACCESSOR METHODS (GETTERS) ***/
-	
-
-	/*** OTHER REQUIRED METHODS ***/
-
-	
-	/*** VALIDITY METHODS ***/
-
-
 	/*** EXTRA METHODS ***/
+	/**
+	 * Validates that the provided question index is within range of the UserError question bank
+	 * If the index is invalid, an IllegalArgumentException is thrown
+	 * 
+	 * @param index the question index to validate
+	 * @return the validated index (if valid)
+	 * @throws IllegalArgumentException if the index is less than 0 or greater than or equal to CODES.length
+	 */
+	private static int validateIndex(int index) throws IllegalArgumentException {
+		if (index < 0 || index >= CODES.length) {
+			throw new IllegalArgumentException("FileError index out of range: " + index);
+		}
+		return index;
+	}
 
-	//@Override
+	/**
+	 * Gets the quiz prompt associated with the current UserError question
+	 * 
+	 * @return the prompt text for this question
+	 */
+	@Override
 	public String getPrompt() {
 		return PROMPTS[index];
 	}
 
-	//@Override
+	/**
+	 * Returns a copy of the multiple-choice options for the current question.
+	 * A defensive copy is made so that the original CHOICES array cannot be modified outside this class
+	 * 
+	 * @return an array of Strings containing the answer choices
+	 */
+	@Override
 	public String[] getChoices() {
 		String[] questionChoices = CHOICES[index];
 		String[] copyOfChoices = new String[questionChoices.length];
-		System.arraycopy(questionChoices, 0, copyOfChoices, questionChoices.length); //System.arraycopy Copies elements from one array to another efficiently
+		System.arraycopy(questionChoices, 0, copyOfChoices, 0, questionChoices.length); //System.arraycopy Copies elements from one array to another
 		return copyOfChoices;
 	}
 
-	//@Override
+	/**
+	 * Gets the index of the correct answer choice for the current UserError question
+	 * 
+	 * @return an integer representing the correct choice index (0=A, 1=B, 2=C)
+	 */
+	@Override
 	public int getCorrectChoiceIndex() {
 		return CORRECT[index];
 	}
 
-
-
-
+	/**
+	 * Returns the total number of UserError questions available in the question bank
+	 * 
+	 * @return the total number of questions stored in this class
+	 */
+	public static int size() {
+		return CODES.length;
+	}
 }
