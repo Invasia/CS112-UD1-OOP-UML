@@ -7,6 +7,7 @@
  * 
  * 
  * Class Invariant:
+ * - code must be 3-digit integer (100-999)
  * - title and details must not be null or empty
  * - severity must be one of the following exact values: "LOW", "MEDIUM", "HIGH"
  * - origin must be one of the following exact values: "NetworkError", "FileError", "UserError"
@@ -43,7 +44,7 @@
 
 public class NetworkError extends ErrorMessage {
 	/*** QUESTION BANK  ***/
-	//Recall parallel arrays refers to two or more arrays of the same size whose idices are closely related + order matters!
+	//Recall parallel arrays refers to two or more arrays of the same size whose indices are closely related + order matters!
 	private static final int[] CODES = {
 		408, 504, 302, 999, 429, 502
 	};
@@ -60,7 +61,7 @@ public class NetworkError extends ErrorMessage {
 	private static final String[] DETAILS = {
 		"The Wi-Fi went to make a sandwich.",
 		"The internet ghosted you.",
-		"You're going in circles'.",
+		"You're going in circles.",
 		"The web went on vacation.",
 		"You rate-limited yourself. The server needs a breather.",
 		"The upstream server is having a mood."
@@ -91,8 +92,8 @@ public class NetworkError extends ErrorMessage {
 	private final int index; //which question in this bank
 	
 	/*** CATEGORY DEFAULTS ***/
-	public static final String DEFAULT_SEVERITY = "LOW";
 	public static final boolean DEFAULT_RETRYABLE = true;
+	public static final String DEFAULT_SEVERITY = "LOW";
 	public static final String DEFAULT_ORIGIN = "NetworkError";
 
 	/*** CONSTRUCTOR METHODS ***/
@@ -112,7 +113,7 @@ public class NetworkError extends ErrorMessage {
 	 */
 	public NetworkError(int index) {
 		super(NetworkError.CODES[validateIndex(index)], NetworkError.TITLES[index], NetworkError.DETAILS[index],
-				NetworkError.DEFAULT_SEVERITY, NetworkError.DEFAULT_RETRYABLE, NetworkError.DEFAULT_ORIGIN);
+				NetworkError.DEFAULT_RETRYABLE, NetworkError.DEFAULT_SEVERITY, NetworkError.DEFAULT_ORIGIN);
 		this.index = index;
 	}
 

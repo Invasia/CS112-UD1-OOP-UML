@@ -7,6 +7,7 @@
  * 
  * 
  * Class Invariant:
+ * - code must be 3-digit integer (100-999)
  * - title and details must not be null or empty
  * - severity must be one of the following exact values: "LOW", "MEDIUM", "HIGH"
  * - origin must be one of the following exact values: "NetworkError", "FileError", "UserError"
@@ -43,7 +44,7 @@
 
 public class UserError extends ErrorMessage {
 	/*** QUESTION BANK  ***/
-	//Recall parallel arrays refers to two or more arrays of the same size whose idices are closely related + order matters!
+	//Recall parallel arrays refers to two or more arrays of the same size whose indices are closely related + order matters!
 	private static final int[] CODES = {
 		101, 230, 999, 909, 123, 321, 401
 	};
@@ -80,9 +81,9 @@ public class UserError extends ErrorMessage {
 	};
 
 	private static final String[][] CHOICES = {
-		{ "You forgot to attach file", "Outlook exploded", "The internet ate your homework" },
+		{ "You forgot to attach the file", "Outlook exploded", "The internet ate your homework" },
 		{ "Blame IT", "Smash the keyboard", "Calmly retype your password" },
-		{ "The computer hates fun.", "You typed an invalid command", "Unicode overload" },
+		{ "The computer hates fun", "You typed an invalid command", "Unicode overload" },
 		{ "Delete the app", "Move to another country", "Pretend it was intentional" },
 		{ "Blame your cat", "Send another apology", "Hide under your desk" },
 		{ "Convert/export to PDF", "Rename .jpg to .pdf", "Convert it into a GIF then email a complaint to IT" },
@@ -96,8 +97,8 @@ public class UserError extends ErrorMessage {
 	private final int index; //which question in this bank
 	
 	/*** CATEGORY DEFAULTS ***/
-	public static final String DEFAULT_SEVERITY = "LOW";
 	public static final boolean DEFAULT_RETRYABLE = true;
+	public static final String DEFAULT_SEVERITY = "LOW";
 	public static final String DEFAULT_ORIGIN = "UserError";
 
 	/*** CONSTRUCTOR METHODS ***/
@@ -116,8 +117,8 @@ public class UserError extends ErrorMessage {
 	 * @param index
 	 */
 	public UserError(int index) {
-		super(UserError.CODES[validateIndex(index)], UserError.TITLES[index], UserError.DETAILS[index], UserError.DEFAULT_SEVERITY,
-				UserError.DEFAULT_RETRYABLE, UserError.DEFAULT_ORIGIN);
+		super(UserError.CODES[validateIndex(index)], UserError.TITLES[index], UserError.DETAILS[index],
+				UserError.DEFAULT_RETRYABLE, UserError.DEFAULT_SEVERITY, UserError.DEFAULT_ORIGIN);
 		this.index = index;
 	}
 

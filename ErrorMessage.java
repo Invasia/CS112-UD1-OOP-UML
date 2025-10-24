@@ -2,11 +2,12 @@
  * ErrorMessage.java - Represents a mock error message that will be later 
  * formatted into a question for the Error Message Quiz program
  * 
- * This class stores information about an error code by including its numeric code, title, short-detailed description,
+ * This class stores information about an error code by including its numeric code, title, short, detailed description,
  * severity level, whether the operation can be retried, and where the error originated from.
  * 
  * 
  * Class Invariant:
+ * - code must be a 3-digit integer (100-999)
  * - title and details must not be null or empty
  * - severity must be one of the following exact values: "LOW", "MEDIUM", "HIGH"
  * - origin must be one of the following exact values: "NetworkError", "FileError", "UserError"
@@ -30,7 +31,7 @@
  * - origin : String
  * -------------------------------------------------------
  * + ErrorMessage()
- * + ErrorMessage(code : int, title : String, details : String, severity : String, retryable : boolean, origin  : String)
+ * + ErrorMessage(code : int, title : String, details : String, retryable : boolean, severity : String, origin : String)
  * + ErrorMessage(original : ErrorMessage)
  * + setCode(code : int) : boolean
  * + setTitle(title : String) : boolean
@@ -38,7 +39,7 @@
  * + setSeverity(severity : String) : boolean
  * + setRetryable(retryable : boolean) : boolean
  * + setOrigin(origin : String) : boolean
- * + setAll(code : int, title : String, details : String, severity : String, retryable : boolean, origin  : String) : boolean
+ * + setAll(code : int, title : String, details : String, retryable : boolean, severity : String, origin : String) : boolean
  * + getCode() : int
  * + getTitle() : String
  * + getDetails() : String
@@ -49,7 +50,7 @@
  * + equals(other : Object) : boolean
  * - isInArray(allowedValues : String[], candidate : String) : boolean
  * + getPrompt() : String {abstract}
- * + getChoices : String[] {abstract}
+ * + getChoices() : String[] {abstract}
  * + getCorrectChoiceIndex() : int {abstract}
  * + diagnose(score : int) : String
  * + advice(score : int) : String
@@ -61,9 +62,9 @@ public abstract class ErrorMessage {
 	/*** CONSTANT VARIABLES ***/
 	public static final int DEFAULT_CODE = 404;
 	public static final String DEFAULT_TITLE = "Mystery Error";
-	public static final String DEFAULT_DETAILS = "Something went wrong.. probably the cat's fault";
-	public static final String DEFAULT_SEVERITY = "LOW";
+	public static final String DEFAULT_DETAILS = "Something went wrong... probably the cat's fault";
 	public static final boolean DEFAULT_RETRYABLE = false;
+	public static final String DEFAULT_SEVERITY = "LOW";
 	public static final String DEFAULT_ORIGIN = "NetworkError";
 
 	public static final String[] VALID_SEVERITY = { "LOW", "MEDIUM", "HIGH" };
@@ -73,8 +74,8 @@ public abstract class ErrorMessage {
 	private int code;
 	private String title;
 	private String details;
-	private String severity;
 	private boolean retryable; //used in tester class, not Main
+	private String severity;
 	private String origin;
 
 	/*** CONSTRUCTOR METHODS ***/
@@ -82,22 +83,22 @@ public abstract class ErrorMessage {
 	 * Default constructor, builds default ErrorMessage object
 	 */
 	public ErrorMessage() {
-		this(DEFAULT_CODE, DEFAULT_TITLE, DEFAULT_DETAILS, DEFAULT_SEVERITY, DEFAULT_RETRYABLE, DEFAULT_ORIGIN);
+		this(DEFAULT_CODE, DEFAULT_TITLE, DEFAULT_DETAILS, DEFAULT_RETRYABLE, DEFAULT_SEVERITY, DEFAULT_ORIGIN);
 	}
 
 	/**
 	 * Full constructor builds object with all data for instance variables provided.
-	 * If arguments are not valid, program shuts down with error message
 	 * 
-	 * @param code      	3-4 digit integer error code (100-9999)
+	 * @param code      	3-digit integer error code (100-999)
 	 * @param title     	short label describing the error
 	 * @param details   	detailed description of what went wrong
-	 * @param severity  	the level of seriousness of an error
 	 * @param retryable 	whether the operation can be retried
+	 * @param severity  	the level of seriousness of an error
 	 * @param origin 		the source of the error
+	 * @throws IllegalArgumentException if invalid data is given to constructor
 	 */
-	public ErrorMessage(int code, String title, String details, String severity, boolean retryable, String origin) throws IllegalArgumentException {
-		if (!this.setAll(code, title, details, severity, retryable, origin)) {
+	public ErrorMessage(int code, String title, String details, boolean retryable, String severity, String origin) throws IllegalArgumentException {
+		if (!this.setAll(code, title, details, retryable, severity, origin)) {
 			throw new IllegalArgumentException("Invalid ErrorMessage data provided to full constructor");
 			
 		}
@@ -113,7 +114,7 @@ public abstract class ErrorMessage {
 		if (original == null) {
 			throw new IllegalArgumentException("Invalid ErrorMessage data provided to copy constructor");
 		} 
-		this.setAll(original.code, original.title, original.details, original.severity, original.retryable, original.origin);
+		this.setAll(original.code, original.title, original.details, original.retryable, original.severity, original.origin);
 	}
 	
 
@@ -122,7 +123,7 @@ public abstract class ErrorMessage {
 	/**
 	 * Sets the numeric code identifying the error (e.g. 404, 500, 707).
 	 * 
-	 * @param code 3 digit integer error code (100-999)
+	 * @param code 3-digit integer error code (100-999)
 	 * @return true if the code is valid, false otherwise
 	 */
 	public boolean setCode(int code) {
@@ -165,6 +166,20 @@ public abstract class ErrorMessage {
 		}
 	}
 
+	/**
+	 * Sets whether the operation can be retried
+	 * Note: IRL, if severity is HIGH, retryability is typically not allowed as the error is already critical
+	 * 
+	 * @param retryable whether the operation can be retried
+	 * @return true if successfully set, false if restricted by severity
+	 */
+	public boolean setRetryable(boolean retryable) {
+		if ("HIGH".equals(this.severity) && retryable) {
+			return false;
+		}
+		this.retryable = retryable;
+		return true;
+	}
 
 	/**
 	 * Sets the level of severity/seriousness of the error
@@ -181,21 +196,6 @@ public abstract class ErrorMessage {
 			return false;
 		}
 		this.severity = severity;
-		return true;
-	}
-
-	/**
-	 * Sets whether the operation can be retried
-	 * Note: IRL, if severity if HIGH, retryability is typically not allowed as the error is already critical
-	 * 
-	 * @param retryable whether the operation can be retried
-	 * @return true if successfuly set, false if restricted by severity
-	 */
-	public boolean setRetryable(boolean retryable) {
-		if ("HIGH".equals(this.severity) && retryable) {
-			return false;
-		}
-		this.retryable = retryable;
 		return true;
 	}
 
@@ -218,17 +218,18 @@ public abstract class ErrorMessage {
 	/**
 	 * Sets all instance variables
 	 * 
-	 * @param code      	3-4 digit integer error code (100-9999)
+	 * @param code      	3-digit integer error code (100-999)
 	 * @param title     	short label describing the error
 	 * @param details   	detailed description of what went wrong
-	 * @param severity  	the level of seriousness of an error
 	 * @param retryable 	whether the operation can be retried
+	 * @param severity  	the level of seriousness of an error
 	 * @param origin 		the source of the error
 	 * @return true if all values were valid and set successfully, false otherwise
 	 */
-	public boolean setAll(int code, String title, String details, String severity, boolean retryable, String origin) {
-		return this.setCode(code) && this.setTitle(title) && this.setDetails(details) && this.setSeverity(severity)
-									&& this.setRetryable(retryable) && this.setOrigin(origin);
+	public boolean setAll(int code, String title, String details, boolean retryable, String severity, String origin) {
+		return this.setCode(code) && this.setTitle(title) && this.setDetails(details) && this.setRetryable(retryable)
+				&& this.setSeverity(severity) && this.setOrigin(origin);
+		
 	}
 
 	/*** ACCESSOR METHODS (GETTERS) ***/
@@ -236,7 +237,7 @@ public abstract class ErrorMessage {
 	/**
 	 * Gets the numeric code identifying the error (e.g. 404, 500, 707).
 	 * 
-	 * @return 3-4 digit integer error code (100-9999)
+	 * @return 3-digit integer error code (100-999)
 	 */
 	public int getCode() {
 		return this.code;
@@ -261,6 +262,15 @@ public abstract class ErrorMessage {
 	}
 
 	/**
+	 * Gets whether the operation can be retried
+	 * 
+	 * @return whether the operation can be retried
+	 */
+	public boolean getRetryable() {
+		return this.retryable;
+	}
+
+	/**
 	 * Gets the level of severity/seriousness of the error
 	 * Must match one of the valid values: LOW, MEDIUM, or HIGH
 	 * 
@@ -268,15 +278,6 @@ public abstract class ErrorMessage {
 	 */
 	public String getSeverity() {
 		return this.severity;
-	}
-
-	/**
-	 * Gets whether the operation can be retried
-	 * 
-	 * @return whether the operation can be retried
-	 */
-	public boolean getRetryable() {
-		return this.retryable;
 	}
 
 	/**
@@ -305,7 +306,7 @@ public abstract class ErrorMessage {
 	/**
 	 * Compares this ErrorMessage to another to check if all data matches
 	 * 
-	 * @param other the obejct to compare with
+	 * @param other the object to compare with
 	 * @return true if both have the same values, false otherwise
 	 */
 	@Override
@@ -318,8 +319,8 @@ public abstract class ErrorMessage {
 			return this.code == otherErrorMessage.code
 					&& this.title.equals(otherErrorMessage.title)
 					&& this.details.equals(otherErrorMessage.details)
-					&& this.severity.equals(otherErrorMessage.severity)
 					&& this.retryable == otherErrorMessage.retryable
+					&& this.severity.equals(otherErrorMessage.severity)
 					&& this.origin.equals(otherErrorMessage.origin);
 		}
 	}
@@ -402,9 +403,9 @@ public abstract class ErrorMessage {
 		} else if (score >= 6) {
 			return "Try restarting your brain and reloading some coffee.";
 		} else if (score >= 1) {
-			return "Small errors today prevent big crashes tomorrow."; //I don't like this advice, help me change it
+			return "Small errors today prevent big crashes tomorrow.";
 		} else {
-			return "Achievement Unlocked: You've reached rock bottom of the stack trace."; //I don't like this advice either, help me change it
+			return "Achievement Unlocked: You've reached rock bottom of the stack trace.";
 		}
 	}
 	
@@ -412,6 +413,5 @@ public abstract class ErrorMessage {
 	public abstract String getPrompt();
 	public abstract String[] getChoices();
 	public abstract int getCorrectChoiceIndex();
-
 
 }

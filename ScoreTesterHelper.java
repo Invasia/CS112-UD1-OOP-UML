@@ -1,7 +1,7 @@
 public class ScoreTesterHelper extends ErrorMessage {
     
     public ScoreTesterHelper() {
-        super(999, "Test", "Testing diagnose/advice methods", "LOW", false, "UserError");
+        super(999, "Test", "Testing diagnose/advice methods", false, "LOW", "UserError");
     }
 
     @Override

@@ -1,5 +1,5 @@
 /**
- * NetworkError.java - Represents a quiz question model for the "File" category
+ * FileError.java - Represents a quiz question model for the "File" category
  * 
  * Represents a (mock) file-related error used in the Error Message Quiz.
  * Each instance selects one entry from this class's question bank (parallel arrays) by index, 
@@ -7,6 +7,7 @@
  * 
  * 
  * Class Invariant:
+ * - code must be 3-digit integer (100-999)
  * - title and details must not be null or empty
  * - severity must be one of the following exact values: "LOW", "MEDIUM", "HIGH"
  * - origin must be one of the following exact values: "NetworkError", "FileError", "UserError"
@@ -43,7 +44,7 @@
 
 public class FileError extends ErrorMessage {
 	/*** QUESTION BANK  ***/
-	//Recall parallel arrays refers to two or more arrays of the same size whose idices are closely related + order matters!
+	//Recall parallel arrays refers to two or more arrays of the same size whose indices are closely related + order matters!
 	private static final int[] CODES = {
 		404, 117, 555, 808, 303, 409, 731
 	};
@@ -81,7 +82,7 @@ public class FileError extends ErrorMessage {
 	private static final String[][] CHOICES = {
 		{ "The file deleted itself out of shame", "Your computer ran away", "It's hiding in your Downloads folder" },
 		{ "Gandalf actually guards your folders", "Missing file permissions", "Blame IT" },
-		{ "The system dislikes you personally", "You typed an invalid command", "The computer hates fun"},
+		{ "The system dislikes you personally", "Your trusted autosave too much", "The computer hates fun"},
 		{ "Restore from backup", "Submit as modern art", "Blame AI" },
 		{ "It's emotionally unavailable", "It's unionized", "Another program has it open"  },
 		{ "Resolve the merge or close the other editor", "Delete their copy", "Rename to final_FINAL2.docx" },
@@ -95,8 +96,8 @@ public class FileError extends ErrorMessage {
 	private final int index; //which question in this bank
 	
 	/*** CATEGORY DEFAULTS ***/
-	public static final String DEFAULT_SEVERITY = "MEDIUM";
 	public static final boolean DEFAULT_RETRYABLE = true;
+	public static final String DEFAULT_SEVERITY = "MEDIUM";
 	public static final String DEFAULT_ORIGIN = "FileError";
 
 	/*** CONSTRUCTOR METHODS ***/
@@ -116,7 +117,7 @@ public class FileError extends ErrorMessage {
 	 */
 	public FileError(int index) {
 		super(FileError.CODES[validateIndex(index)], FileError.TITLES[index], FileError.DETAILS[index],
-				FileError.DEFAULT_SEVERITY, FileError.DEFAULT_RETRYABLE, FileError.DEFAULT_ORIGIN);
+				FileError.DEFAULT_RETRYABLE, FileError.DEFAULT_SEVERITY, FileError.DEFAULT_ORIGIN);
 		this.index = index;
 	}
 
