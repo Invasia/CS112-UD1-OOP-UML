@@ -1,9 +1,9 @@
 /**
- * UserError.java - Represents a type of (mock) error message that will be later 
- * formatted into a question for the Error Message Quiz program
+ * UserError.java - Represents a quiz question model for the "User" category
  * 
- * This class stores information about an error code by including its numeric code, title, short-detailed description,
- * severity level, whether the operation can be retried, and where the error originated from.
+ * Represents a (mock) user-related error used in the Error Message Quiz.
+ * Each instance selects one entry from this class's question bank (parallel arrays) by index, 
+ * including a numeric integer code, details, prompt, multiple-choice options, and the correct answer index
  * 
  * 
  * Class Invariant:

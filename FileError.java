@@ -1,9 +1,9 @@
 /**
- * FileError.java - Represents a type of (mock) error message that will be later 
- * formatted into a question for the Error Message Quiz program
+ * NetworkError.java - Represents a quiz question model for the "File" category
  * 
- * This class stores information about an error code by including its numeric code, title, short-detailed description,
- * severity level, whether the operation can be retried, and where the error originated from.
+ * Represents a (mock) file-related error used in the Error Message Quiz.
+ * Each instance selects one entry from this class's question bank (parallel arrays) by index, 
+ * including a numeric integer code, details, prompt, multiple-choice options, and the correct answer index
  * 
  * 
  * Class Invariant:
@@ -82,7 +82,7 @@ public class FileError extends ErrorMessage {
 		{ "The file deleted itself out of shame", "Your computer ran away", "It's hiding in your Downloads folder" },
 		{ "Gandalf actually guards your folders", "Missing file permissions", "Blame IT" },
 		{ "The system dislikes you personally", "You typed an invalid command", "The computer hates fun"},
-		{ "Restore from backup", "Submit as modern art.", "Blame AI" },
+		{ "Restore from backup", "Submit as modern art", "Blame AI" },
 		{ "It's emotionally unavailable", "It's unionized", "Another program has it open"  },
 		{ "Resolve the merge or close the other editor", "Delete their copy", "Rename to final_FINAL2.docx" },
 		{ "You're saving a read-only or locked location", "It got upset from being forced to convert into a modern USB stick", "Your mouse is tired" }

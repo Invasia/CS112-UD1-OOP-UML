@@ -121,19 +121,16 @@ public abstract class ErrorMessage {
 	
 	/**
 	 * Sets the numeric code identifying the error (e.g. 404, 500, 707).
-	 * If given code is invalid, a random 3-4 digit code will be generated instead.
 	 * 
-	 * @param code 3-4 digit integer error code (100-9999)
-	 * @return true if the code is valid, false if a random one was generated
+	 * @param code 3 digit integer error code (100-999)
+	 * @return true if the code is valid, false otherwise
 	 */
 	public boolean setCode(int code) {
-		if (code >= 100 && code <= 9999) {
+		if (code >= 100 && code <= 999) {
 			this.code = code;
 			return true;
-		} else {
-			this.code = 9999;
-			return false;
 		}
+		return false;
 	}
 
 
@@ -264,7 +261,7 @@ public abstract class ErrorMessage {
 	}
 
 	/**
-	 * Sets the level of severity/seriousness of the error
+	 * Gets the level of severity/seriousness of the error
 	 * Must match one of the valid values: LOW, MEDIUM, or HIGH
 	 * 
 	 * @return the level of seriousness of an error
@@ -274,7 +271,7 @@ public abstract class ErrorMessage {
 	}
 
 	/**
-	 * Sets whether the operation can be retried
+	 * Gets whether the operation can be retried
 	 * 
 	 * @return whether the operation can be retried
 	 */
@@ -283,7 +280,7 @@ public abstract class ErrorMessage {
 	}
 
 	/**
-	 * Sets where the error originated
+	 * Gets where the error originated
 	 * Must match one of the valid values: NetworkError, FileError, or UserError
 	 * 
 	 * @return the source of the error
