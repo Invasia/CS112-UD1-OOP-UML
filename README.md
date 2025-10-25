@@ -73,4 +73,7 @@ The [Project Requirements](#project-requirements*) above applies for individual 
 ## Sudent Response
 By Janelle Yambao
 
+[UML Diagram](https://drive.google.com/file/d/19P6P1zk4TwGvmdvKCQ3Vs2jbmK5NQsub/view?usp=drive_link)
+
+"I turned my base class into abstract and implemented a custom exception to handle invalid user input. I decided not to go with implementing an inner class as I found my subclasses were better off written on their own in seperate class files. Not to mention that learning how inner classes can often be complicated unless the theme of a program/idea can efficiently support it. Similar to how a Building class can potentially have Floor inner class, my ``ErrorMessage`` base class may have a ``NetworkError``, ``UserError``, and ``FileError``. But I'd rather not put all or either of my subclasses inside of ErrorMessage as it's already built with enough code. Building my subclasses into seperate files, rather than turning them into inner classes, keeps my project more organized and readable."
 
