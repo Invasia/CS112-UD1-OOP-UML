@@ -77,3 +77,5 @@ By Janelle Yambao
 
 "I turned my base class into abstract and implemented a custom exception to handle invalid user input. I decided not to go with implementing an inner class as I found my subclasses were better off written on their own in seperate class files. Not to mention I leanred how inner classes can often be complicated & clunky unless the theme of a program/idea can efficiently support it. Similar to how a Building class can potentially have Floor inner class, my ``ErrorMessage`` base class may have a ``NetworkError``, ``UserError``, and ``FileError``. But I'd rather not put all or either of my subclasses inside of ErrorMessage as it's already built with enough code. Building my subclasses into seperate files, rather than turning them into inner classes, keeps my project more organized and readable."
 
+"I've also left some insightful reflection notes and things I've learned during this project in Week 8's Metacognition, feel free to check that out!"
+
