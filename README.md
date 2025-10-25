@@ -69,3 +69,8 @@ The [Project Requirements](#project-requirements*) above applies for individual 
 - Document who is in charge of which classes
 - You can absolutely help each other with the code you're responsible for, that's the point of collaborating!
 - Ultimately, you are responsible for your files working and meeting our specifications above
+
+## Sudent Response
+By Janelle Yambao
+
+
